@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import { DEMO_WORKSPACE, EMPTY_WORKSPACE, KNOWLEDGE_TEMPLATE } from "@/lib/demo";
+import { KNOWLEDGE_TEMPLATE } from "@/lib/demo";
 import { getMode, MODES } from "@/lib/modes";
 import KnowledgeCoach from "./KnowledgeCoach";
 import { chunkKnowledge } from "@/lib/retrieve";
@@ -33,6 +33,8 @@ export default function Setup({
   setWs,
   onStart,
   onClearAll,
+  onExample,
+  onNew,
   privateModel,
   aiReady,
 }: {
@@ -40,6 +42,8 @@ export default function Setup({
   setWs: (w: Workspace) => void;
   onStart: () => void;
   onClearAll: () => void;
+  onExample: () => void;
+  onNew: () => void;
   privateModel: boolean;
   aiReady: boolean;
 }) {
@@ -73,7 +77,7 @@ export default function Setup({
         </div>
         <ol className="mt-4 grid gap-2 text-sm sm:grid-cols-3">
           {[
-            ["Add knowledge", "Paste notes or files below, or use the example project."],
+            ["Add knowledge", "Download the knowledge form, let your AI fill it, upload it back."],
             ["Start the call", "Live captions of Teams, Meet or Zoom, or the demo call."],
             ["Publish the report", "Review, edit, copy or email the after-call report."],
           ].map(([t, d], i) => (
@@ -84,8 +88,8 @@ export default function Setup({
           ))}
         </ol>
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-xs">
-          <button className="btn btn-ghost py-1 text-xs" onClick={() => setWs(DEMO_WORKSPACE)}>Load example project</button>
-          <button className="btn btn-ghost py-1 text-xs" onClick={() => setWs(EMPTY_WORKSPACE)}>Start blank</button>
+          <button className="btn btn-ghost py-1 text-xs" onClick={onNew}>+ New project</button>
+          <button className="btn btn-ghost py-1 text-xs" onClick={onExample}>Open example project</button>
           <button className="btn btn-ghost py-1 text-xs text-rose-600" onClick={onClearAll}>Delete all my data</button>
           <span className={`ml-auto ${privateModel ? "font-semibold text-emerald-700" : "text-slate-500"}`}>
             {privateModel

@@ -18,12 +18,22 @@ Simple Call can run in its own window, like any desktop app, with its own icon i
 
 The app always loads the latest version and needs an internet connection, like the website. Installing is optional: everything also works in a normal browser tab.
 
+## More than one project?
+
+Use the **Project** picker at the top of the Knowledge and Live call tabs. **+ New project** adds one; there is no limit. Each project keeps its own knowledge, About you, guardrails and call mode, so one can be a client status call and another a presales call. Before a call, pick the project: every answer then comes only from that project. You cannot switch during a call.
+
 ## Step 1. Give it your project (once, about 5 minutes)
 
 Open the **Knowledge** tab. An example project is already loaded so you can see what good looks like. Replace it with your own in one of three ways:
 
-1. **Paste documents here** (easiest): paste your latest status report, SOW or client emails and press **Build my knowledge**. Simple Call organises it and lists the few questions still missing.
-2. **Fill it with Claude or ChatGPT**: press **Copy prompt**, paste it into Claude or ChatGPT with your status report attached, answer its questions, then paste its answer back and press **Apply**.
+1. **Use the knowledge form** (easiest):
+   1. Click **Use the knowledge form**, then **Download blank form**. It is one file with every question, examples, and instructions for the AI.
+   2. Give the file to Claude, ChatGPT or Copilot together with your status report, SOW or recent emails. Say *"Fill this form from my documents"* and answer the few questions it asks.
+   3. Save the filled form it returns, then click **Upload filled form**.
+   4. Check the fields in **Check before saving** and press **Confirm and save**. Nothing changes until you confirm, and **Undo** is there afterwards.
+
+   To update a project later, use **With my current answers**: the form comes pre-filled, so the AI only changes what is new.
+2. **Paste documents here**: paste your latest status report, SOW or client emails and press **Build my knowledge**. Simple Call organises it, lists the few questions still missing, and shows the same check before saving.
 3. **Answer the checklist yourself**: click any topic to see its questions and an example answer.
 
 The **Knowledge score** shows what is covered. Three topics are essential: about you and your authority, milestones, and current status.

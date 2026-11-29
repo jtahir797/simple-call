@@ -142,9 +142,10 @@ lib/retrieve.ts          knowledge search
 lib/budget.ts            spend cap, calls per minute, circuit breaker
 lib/guard.ts             origin check, rate limits, input validation
 lib/modes.ts             six call modes
-lib/checklist.ts         knowledge checklist and Claude / ChatGPT prompt
+lib/checklist.ts         knowledge checklist, knowledge form and its parser
+lib/projects.ts          multiple projects: add, switch, delete, example project
 scripts/                 record the demo run, capture screenshots and the PDF, check the key
-tests/                   39 unit tests
+tests/                   49 unit tests
 docs/brd/                one business requirements doc per feature
 .github/                 CI, CodeQL, Dependabot, PR template, CODEOWNERS
 ```

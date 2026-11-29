@@ -1,5 +1,6 @@
 // Knowledge checklist: what Simple Call needs to answer well, with the questions to answer and a sample.
 // Used for the coverage meter, the copy-paste prompt for Claude / ChatGPT, and the Knowledge Builder agent.
+import { getMode, MODES } from "./modes";
 import type { Workspace } from "./types";
 
 export interface ChecklistItem {
@@ -148,48 +149,112 @@ export function coverage(ws: Workspace): Coverage {
   return { done, essentialsDone, score: done.size, total: CHECKLIST.length };
 }
 
-// ---------------- copy-paste prompt for Claude / ChatGPT ----------------
+// ---------------- knowledge form: one file for Claude, ChatGPT or Copilot to fill ----------------
 
-export function buildPrompt(): string {
+export const FORM_START = "=== SIMPLE CALL ===";
+export const FORM_END = "=== END ===";
+const PLACEHOLDER = /^<[^>]*>$/;
+
+/** True when a form value is still a <placeholder> or empty. */
+const unfilled = (v: string | undefined) => !v || !v.trim() || PLACEHOLDER.test(v.trim());
+
+/**
+ * The knowledge form: instructions for the user and the AI, the checklist with examples, and the exact
+ * form to return. With a workspace, the form is pre-filled with the current answers so the AI can update them.
+ */
+export function buildForm(ws?: Workspace): string {
+  const has = (v?: string) => (v && v.trim() ? v.trim() : "");
+  const val = (v: string | undefined, ph: string) => has(v) || `<${ph}>`;
   const qs = CHECKLIST.map(
     (c, i) => `${i + 1}. ${c.title}${c.essential ? " (essential)" : ""}\n${c.questions.map((q) => `   - ${q}`).join("\n")}\n   Example: ${c.sample.replace(/\n/g, " ")}`
   ).join("\n\n");
-  const headings = CHECKLIST.filter((c) => c.field === "knowledge").map((c) => `## ${c.heading}`).join("\n...\n\n");
-  return `You are helping me prepare the knowledge base for Simple Call, an AI copilot that suggests answers during my client calls.
+  const modes = MODES.map((m) => m.label).join(" | ");
+  const knowledge =
+    has(ws?.knowledge) ||
+    CHECKLIST.filter((c) => c.field === "knowledge")
+      .map((c) => `## ${c.heading}\n<${c.questions[0]}>`)
+      .join("\n\n");
+  return `# Simple Call knowledge form
 
-I will attach or paste my project material (status report, SOW, plan, recent emails, meeting notes).
-1. Read it and answer the checklist below using ONLY facts from my material.
-2. For anything my material does not cover, ask me the missing questions in ONE short message (essential items first), then wait for my reply.
-3. Then produce the final output exactly in the format at the end. Keep numbers and dates exact. Never invent facts; write "TODO: ask <person>" if still unknown. No prices unless I say they may be shared on calls.
+## How to use this form (for you)
+1. Give this file to Claude, ChatGPT or Copilot, together with your project documents: latest status report, SOW or plan, recent client emails, meeting notes.
+2. Answer the few questions it asks you.
+3. Save its reply as a file (or copy it), then on the Simple Call Knowledge tab press "Upload filled form". Check the fields, then confirm.
+Use your company-approved AI account for real client material.
 
-CHECKLIST
+## Instructions for the AI
+You are filling in the knowledge form for Simple Call, a copilot that suggests what to say during the user's client calls.
+1. Read the user's attached material and fill the form at the end using ONLY facts from it.
+2. If something essential is missing, ask the user in ONE short message (essential items first), then wait for the reply.
+3. Return the complete form, from ${FORM_START} to ${FORM_END}, as a downloadable .md file if you can, otherwise as one plain text block. Replace every <...> with the answer. Keep every marker, label and ## heading exactly as written.
+4. Keep numbers, dates and names exact. Never invent facts. Write "TODO: ask <person>" when something is still unknown. No prices unless the user says they may be shared on calls.
+5. Keep it short: plain lines or "- " bullets under each heading.
+
+## Checklist with examples
 ${qs}
 
-OUTPUT FORMAT (copy exactly, fill the values, keep the markers)
-=== SIMPLE CALL ===
-PROJECT: <project name>
-CLIENT CONTACT: <main client person, title>
-CLIENT COMPANY: <client company>
-CLIENT LOCATION: <city, time zone>
-MY NAME: <my first name and how captions might mishear it, separated by |>
-TOPICS: <4 to 8 comma separated project words the client often says>
+## The form
+${FORM_START}
+PROJECT: ${val(ws?.projectName, "project name")}
+CLIENT CONTACT: ${val(ws?.clientName, "main client person, title")}
+CLIENT COMPANY: ${val(ws?.clientCompany, "client company")}
+CLIENT LOCATION: ${val(ws?.clientLocation, "city, time zone")}
+CALL MODE: ${ws?.mode ? getMode(ws.mode).label : `<one of: ${modes}>`}
+MY NAME: ${val(ws?.myName, "my first name and how captions might mishear it, separated by |")}
+TOPICS: ${val(ws?.topics, "4 to 8 comma separated project words the client often says")}
 --- PROFILE ---
-<item 1 as short lines>
+${val(ws?.profile, "who I am, my role, what I can and cannot commit to on a call, who I escalate to, my style")}
 --- GUARDRAILS ---
-<item 2 as "- " bullet lines>
+${val(ws?.guardrails, "\"- \" bullet lines: what I must never say or promise on a call")}
 --- KNOWLEDGE ---
-${headings}
-...
-=== END ===`;
+${knowledge}
+${FORM_END}
+`;
 }
 
-/** Parse the AI's answer (the format above) back into workspace fields. Unknown text goes to knowledge. */
+/** Kept for the copy-as-text option: the same content as the downloadable form. */
+export function buildPrompt(): string {
+  return buildForm();
+}
+
+/** Map a call mode written in the form (label or id, any case) to its id. */
+export function modeFromText(text: string | undefined): string | undefined {
+  if (unfilled(text)) return undefined;
+  const t = text!.toLowerCase().replace(/[^a-z]/g, "");
+  const m = MODES.find((x) => x.id === t || x.label.toLowerCase().replace(/[^a-z]/g, "") === t) ??
+    MODES.find((x) => t.includes(x.label.toLowerCase().split(/[ /(]/)[0]) || t.includes(x.id));
+  return m?.id;
+}
+
+/** Parse a filled form back into workspace fields. Placeholders are ignored; free text without markers goes to knowledge. */
 export function parseFilled(text: string, ws: Workspace): Workspace {
-  const t = text.replace(/\r/g, "");
-  const get = (label: string) => t.match(new RegExp(`^\\s*${label}:\\s*(.+)$`, "mi"))?.[1]?.trim();
-  const block = (name: string) => t.match(new RegExp(`---\\s*${name}\\s*---\\s*\\n([\\s\\S]*?)(?=\\n---\\s*[A-Z ]+---|\\n===|$)`, "i"))?.[1]?.trim();
-  const knowledge = block("KNOWLEDGE");
-  if (!knowledge && !block("PROFILE")) {
+  let t = text.replace(/\r/g, "");
+  // Use the last complete form in the text, so instructions or an echoed blank form before it are ignored.
+  const s = t.lastIndexOf(FORM_START);
+  if (s !== -1) {
+    const e = t.indexOf(FORM_END, s);
+    t = t.slice(s + FORM_START.length, e === -1 ? undefined : e);
+  }
+  const get = (label: string) => {
+    const v = t.match(new RegExp(`^\\s*${label}:[ \\t]*(.*)$`, "mi"))?.[1]?.trim();
+    return unfilled(v) ? undefined : v;
+  };
+  const block = (name: string) => {
+    const v = t.match(new RegExp(`---\\s*${name}\\s*---\\s*\\n([\\s\\S]*?)(?=\\n---\\s*[A-Z ]+---|\\n===|$)`, "i"))?.[1];
+    const clean = v
+      ?.split("\n")
+      .filter((l) => !PLACEHOLDER.test(l.trim()) && l.trim() !== "...")
+      .join("\n")
+      .trim();
+    return clean ? clean : undefined;
+  };
+  // Drop headings the AI left empty, so the knowledge score only counts sections with answers.
+  const knowledge = block("KNOWLEDGE")
+    ?.split(/\n(?=#{1,4}\s)/)
+    .filter((sec) => !/^#{1,4}\s[^\n]*\s*$/.test(sec.trim()))
+    .join("\n")
+    .trim() || undefined;
+  if (s === -1 && !knowledge && !block("PROFILE")) {
     return { ...ws, knowledge: t.trim() };
   }
   return {
@@ -198,10 +263,47 @@ export function parseFilled(text: string, ws: Workspace): Workspace {
     clientName: get("CLIENT CONTACT") ?? ws.clientName,
     clientCompany: get("CLIENT COMPANY") ?? ws.clientCompany,
     clientLocation: get("CLIENT LOCATION") ?? ws.clientLocation,
+    mode: modeFromText(get("CALL MODE")) ?? ws.mode,
     myName: get("MY NAME") ?? ws.myName,
-    topics: get("TOPICS") ?? "",
+    topics: get("TOPICS") ?? ws.topics ?? "",
     profile: block("PROFILE") ?? ws.profile,
     guardrails: block("GUARDRAILS") ?? ws.guardrails,
-    knowledge: knowledge ?? ws.knowledge,
+    knowledge: (knowledge ?? ws.knowledge).slice(0, 60_000),
+  };
+}
+
+export interface FormReview {
+  rows: { label: string; value: string; changed: boolean }[];
+  score: number;
+  total: number;
+  essentialsDone: boolean;
+  todos: number;
+  empty: boolean;
+}
+
+/** What a parsed form would change, for the review step before saving. */
+export function reviewForm(before: Workspace, after: Workspace): FormReview {
+  const lines = (s: string) => s.split("\n").filter((l) => l.trim()).length;
+  const sections = (s: string) => (s.match(/^#{1,4}\s+/gm) ?? []).length;
+  const rows: FormReview["rows"] = [
+    { label: "Project", value: after.projectName, changed: after.projectName !== before.projectName },
+    { label: "Client contact", value: after.clientName, changed: after.clientName !== before.clientName },
+    { label: "Client company", value: after.clientCompany, changed: after.clientCompany !== before.clientCompany },
+    { label: "Location", value: after.clientLocation, changed: after.clientLocation !== before.clientLocation },
+    { label: "Call mode", value: getMode(after.mode).label, changed: after.mode !== before.mode },
+    { label: "Your name", value: after.myName ?? "", changed: after.myName !== before.myName },
+    { label: "About you", value: `${lines(after.profile)} lines`, changed: after.profile !== before.profile },
+    { label: "Guardrails", value: `${lines(after.guardrails)} rules`, changed: after.guardrails !== before.guardrails },
+    { label: "Knowledge", value: `${sections(after.knowledge)} sections, ${after.knowledge.length.toLocaleString()} characters`, changed: after.knowledge !== before.knowledge },
+  ];
+  const cov = coverage(after);
+  const all = [after.profile, after.guardrails, after.knowledge].join("\n");
+  return {
+    rows,
+    score: cov.score,
+    total: cov.total,
+    essentialsDone: cov.essentialsDone,
+    todos: (all.match(/TODO/gi) ?? []).length,
+    empty: !rows.some((r) => r.changed),
   };
 }

@@ -7,7 +7,7 @@ Submission material, kept apart from the product docs.
 
 ## Try it in 90 seconds
 
-1. Open the live app. A complete fictional project is already loaded.
+1. Open the live app at https://simple-call-nu.vercel.app. A complete fictional project is already loaded.
 2. Press **▶ Try the demo call**. A frustrated US client asks about a slipped demo, the go-live date, a price and SOC 2.
 3. While it plays, click **Verifier** on the *Agent steps* line: the first draft quoted a price, so it was sent back and rewritten as a deferral.
 4. Press **End call → report**: four agents write the minutes, client psychology, RAID and the recap email.
