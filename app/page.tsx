@@ -10,6 +10,11 @@ import { playMsgs, useCopilot, type CallState } from "@/hooks/useCopilot";
 import type { AgentEvent, AgentName, Brief, ReportSections, SavedCall, StreamMsg, Workspace } from "@/lib/types";
 
 type Tab = "setup" | "live" | "report" | "history";
+
+// Chrome and Edge fire this when the app can be installed. It is not in the standard DOM types.
+interface InstallPrompt extends Event {
+  prompt: () => Promise<void>;
+}
 const EMPTY_REPORT: ReportSections = { minutes: "", psychology: "", raid: "", email: "" };
 
 export default function Home() {
@@ -18,6 +23,33 @@ export default function Home() {
   const [history, setHistory] = useState<SavedCall[]>([]);
   const [health, setHealth] = useState<Health | null>(null);
   const cp = useCopilot(ws);
+
+  // "Install app" appears only while the browser says the app is installable and it is not already installed.
+  const [installEvt, setInstallEvt] = useState<InstallPrompt | null>(null);
+  const [standalone, setStandalone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(display-mode: standalone)");
+    const check = () => setStandalone(mq.matches || (navigator as unknown as { standalone?: boolean }).standalone === true);
+    check();
+    mq.addEventListener("change", check);
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setInstallEvt(e as InstallPrompt);
+    };
+    const onInstalled = () => setInstallEvt(null);
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      mq.removeEventListener("change", check);
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+  const install = async () => {
+    if (!installEvt) return;
+    await installEvt.prompt();
+    setInstallEvt(null); // the browser only allows one prompt per event
+  };
 
   const [report, setReport] = useState<ReportSections | null>(null);
   const [repEvents, setRepEvents] = useState<Partial<Record<AgentName, AgentEvent>>>({});
@@ -189,6 +221,11 @@ export default function Home() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-3 text-xs">
+            {installEvt && !standalone && (
+              <button className="btn border border-neutral-600 py-1 text-white hover:bg-neutral-800" onClick={install} title="Install Simple Call as an app in its own window">
+                Install app
+              </button>
+            )}
             {!cp.demo.on && (aiReady || cp.recording) && tab !== "live" && (
               <button className="btn bg-brand-600 py-1 text-white hover:bg-brand-700" onClick={watchDemo}>▶ Try the demo call</button>
             )}

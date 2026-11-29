@@ -11,7 +11,8 @@
     "record": "tsx scripts/record-demo.ts",
     "check": "npm run typecheck && npm test && npm audit --omit=dev --audit-level=high",
     "private": "next build && next start -H 127.0.0.1 -p 3000",
-    "capture": "tsx scripts/capture.ts"
+    "capture": "tsx scripts/capture.ts",
+    "icons": "tsx scripts/make-icons.ts"
   },
   "dependencies": {
     "@fontsource-variable/roboto": "^5.3.0",

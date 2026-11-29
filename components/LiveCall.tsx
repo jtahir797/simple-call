@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { useCopilot } from "@/hooks/useCopilot";
 import { setAccessCode } from "@/lib/client";
 import { getMode, MODES } from "@/lib/modes";
@@ -28,6 +29,14 @@ const STEPS: { name: AgentName; label: string; tool?: boolean }[] = [
   { name: "Pulse", label: "Psychology" },
   { name: "Risk", label: "Risk" },
 ];
+
+// Document Picture-in-Picture (Chrome and Edge 116+): a small always-on-top window that can hold real HTML.
+// Not in the standard DOM types yet, so the little we use is declared here.
+interface PipApi {
+  requestWindow: (opts?: { width?: number; height?: number }) => Promise<Window>;
+}
+const getPipApi = (): PipApi | null =>
+  typeof window === "undefined" ? null : (window as unknown as { documentPictureInPicture?: PipApi }).documentPictureInPicture ?? null;
 
 const fmtTime = (ms: number) => {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -58,6 +67,51 @@ export default function LiveCall(props: {
   const latest = call.suggestions[call.suggestions.length - 1];
   latestRef.current = latest;
 
+  // Pop-out answer window. `pip` is the open window (rendered into with a portal); the ref lets the
+  // keyboard handler and the unmount cleanup see the current window without re-subscribing.
+  const [pip, setPip] = useState<Window | null>(null);
+  const [pipOk, setPipOk] = useState(false);
+  const pipRef = useRef<Window | null>(null);
+  const popRef = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    setPipOk(Boolean(getPipApi())); // checked after mount so server and browser render the same HTML
+    return () => {
+      // Leaving the live call (End call, another tab) closes the window cleanly.
+      pipRef.current?.close();
+      pipRef.current = null;
+    };
+  }, []);
+
+  const togglePop = async () => {
+    if (pipRef.current) {
+      pipRef.current.close();
+      return;
+    }
+    const api = getPipApi();
+    if (!api) return;
+    try {
+      const w = await api.requestWindow({ width: 380, height: 240 });
+      if (pipRef.current) {
+        w.close(); // a second request raced the first
+        return;
+      }
+      w.document.title = "Simple Call";
+      // The new window starts empty: copy the page's stylesheets so the same classes render there.
+      document.head.querySelectorAll('link[rel="stylesheet"], style').forEach((n) => w.document.head.appendChild(n.cloneNode(true)));
+      w.document.body.className = "m-0 antialiased";
+      w.addEventListener("pagehide", () => {
+        if (pipRef.current === w) pipRef.current = null;
+        setPip((cur) => (cur === w ? null : cur));
+      });
+      pipRef.current = w;
+      setPip(w);
+    } catch {
+      /* the browser refused or the user dismissed it: nothing to do */
+    }
+  };
+  popRef.current = togglePop;
+
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
@@ -73,7 +127,7 @@ export default function LiveCall(props: {
     }
   }, [latest?.id, sound, notify]);
 
-  // keyboard: C/M speaker, A/K/R/F quick actions, Y copy, S sound, V compact
+  // keyboard: C/M speaker, A/K/R/F quick actions, Y copy, S sound, V compact, P pop out
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -83,6 +137,7 @@ export default function LiveCall(props: {
       if (k === "m") cp.mic.setSpeaker("me");
       if (k === "v") setCompact((x) => !x);
       if (k === "s") setSound((x) => !x);
+      if (k === "p" && getPipApi()) popRef.current();
       if (k === "y" && latestRef.current) navigator.clipboard?.writeText(latestRef.current.sayThis);
       const qa: Record<string, QuickAction> = { a: "answer", k: "clarify", r: "recap", f: "followup" };
       if (qa[k]) cp.quickAction(qa[k]);
@@ -144,6 +199,15 @@ export default function LiveCall(props: {
         </div>
 
         <span className="hidden text-xs text-slate-400 sm:inline">{getMode(ws.mode).label}</span>
+
+        {pipOk && (
+          <div className="flex items-center gap-2">
+            <button className={`btn btn-ghost py-1.5 text-xs ${pip ? "bg-slate-100" : ""}`} onClick={togglePop} title="Pop out the answer into a small always-on-top window">
+              {pip ? "Close pop out" : "Pop out"} <kbd className="rounded border border-slate-200 px-1 font-mono text-[10px] text-slate-400">P</kbd>
+            </button>
+            <span className="max-w-[15rem] text-[10px] leading-tight text-slate-400">When presenting, share only the meeting window or tab, not your entire screen.</span>
+          </div>
+        )}
 
         <div className="ml-auto flex items-center gap-2">
           <button className={`btn btn-ghost px-2.5 ${settings ? "bg-slate-100" : ""}`} onClick={() => setSettings(!settings)} title="Call settings">
@@ -230,8 +294,72 @@ export default function LiveCall(props: {
       )}
 
       <p className="pt-1 text-center text-xs text-slate-400">
-        Tell the client an AI note-taker is in use. Keys: A answer · K clarify · R recap · F follow-up · Y copy · V beside the call
+        Tell the client an AI note-taker is in use. Keys: A answer · K clarify · R recap · F follow-up · Y copy · V beside the call{pipOk ? " · P pop out" : ""}
       </p>
+
+      {pip &&
+        createPortal(
+          <PopOutView
+            s={latest}
+            pending={call.pending}
+            pulse={pulse}
+            interim={cp.interim?.speaker === "client" ? cp.interim.text : null}
+            copy={(t) => (pip.navigator.clipboard ?? navigator.clipboard)?.writeText(t)}
+          />,
+          pip.document.body
+        )}
+    </div>
+  );
+}
+
+// ─────────────────────────── pop-out window ───────────────────────────
+
+/** Compact view shown in the always-on-top window: the answer, the client's mood and what they are saying now. */
+function PopOutView(p: { s?: Suggestion; pending: { question: string; intent: string } | null; pulse: Pulse | null; interim: string | null; copy: (t: string) => void }) {
+  const [copied, setCopied] = useState(false);
+  const { s, pending, pulse, interim } = p;
+  return (
+    <div className="flex h-screen flex-col gap-2 overflow-hidden bg-white p-3 text-slate-900">
+      <div className="flex items-center gap-2">
+        {pending ? <span className="chip blink bg-slate-100 text-slate-500">Checking…</span> : s ? <Verdict v={s.verdict} /> : <span className="text-xs font-semibold text-slate-400">Simple Call</span>}
+        <span className="min-w-0 flex-1 truncate text-[11px] text-slate-500">{pending ? pending.question : s ? s.question : ""}</span>
+        {s && !pending && (
+          <button
+            className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50"
+            onClick={() => {
+              p.copy(s.sayThis);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1200);
+            }}
+          >
+            {copied ? "Copied" : "Copy"}
+          </button>
+        )}
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-auto">
+        {pending ? (
+          <div className="space-y-2 pt-1"><div className="blink h-3.5 w-11/12 rounded bg-slate-200" /><div className="blink h-3.5 w-7/12 rounded bg-slate-200" /></div>
+        ) : s ? (
+          <p className="text-[17px] font-medium leading-snug">{s.sayThis}</p>
+        ) : (
+          <p className="text-sm text-slate-400">{interim ? "" : "Listening for the next question…"}</p>
+        )}
+      </div>
+
+      {interim && <p className="truncate text-xs italic text-slate-500">“{interim}”</p>}
+
+      <div className="border-t border-slate-100 pt-1.5 text-xs leading-snug text-slate-700">
+        {pulse ? (
+          <>
+            <b className="capitalize" style={{ color: moodColor(pulse.score) }}>{pulse.emotion}</b>
+            <span className="text-slate-400"> · trust {pulse.trust}</span>
+            {pulse.tip && <span> · {pulse.tip}</span>}
+          </>
+        ) : (
+          <span className="text-slate-400">Client mood appears after they speak.</span>
+        )}
+      </div>
     </div>
   );
 }

@@ -8,6 +8,16 @@ Simple Call sits next to your Teams, Meet or Zoom call. When the client asks som
 
 Use **Google Chrome** or **Microsoft Edge**.
 
+## Install it as an app (optional, 30 seconds)
+
+Simple Call can run in its own window, like any desktop app, with its own icon in your Start menu or Applications folder.
+
+1. Open Simple Call in Chrome or Edge.
+2. Click **Install app** in the top bar. (If you do not see it, click the install icon at the right end of the address bar, or open the browser menu and choose **Install Simple Call**.)
+3. Confirm. Simple Call opens in its own window. Next time, start it from the Start menu, the taskbar or the desktop.
+
+The app always loads the latest version and needs an internet connection, like the website. Installing is optional: everything also works in a normal browser tab.
+
 ## Step 1. Give it your project (once, about 5 minutes)
 
 Open the **Knowledge** tab. An example project is already loaded so you can see what good looks like. Replace it with your own in one of three ways:
@@ -36,6 +46,7 @@ On **Live call**, type the agenda and who is joining, then press **Prepare me fo
    - **Speakers**: *call audio only*.
 3. Press **▶ Start → Live captions** and share your Teams or Meet tab with **Share tab audio** ticked. (Teams desktop app on Windows: share the entire screen with system audio.)
 4. Press **V** for the *beside the call* view and place it next to your call.
+5. Or press **P** (or **Pop out** in the call bar) to float the answer in a small window that stays on top of everything. See *Pop out* below.
 
 What to look at:
 
@@ -51,7 +62,21 @@ What to look at:
 | **Logged** | Risks, issues, actions and commitments, captured as the call goes. Click to see the list |
 | **Agent steps** | What each agent did for the latest answer. Click a step for details |
 
-Keyboard shortcuts: **A** answer the last question · **K** clarify what they asked · **R** recap the last 5 minutes · **F** questions to ask them · **Y** copy the answer · **S** sound cue · **V** beside the call.
+Keyboard shortcuts: **A** answer the last question · **K** clarify what they asked · **R** recap the last 5 minutes · **F** questions to ask them · **Y** copy the answer · **S** sound cue · **V** beside the call · **P** pop out.
+
+### Pop out: the answer in a small window that stays on top
+
+Press **P** or click **Pop out** in the call bar. A small window (about 380 by 240 pixels) opens and stays on top of your Teams, Meet or Zoom window. It shows:
+
+- the latest answer in large text, with its **Verified**, **Revised**, **Defer** or **Check first** label and a **Copy** button
+- the client's mood and how to respond
+- the words the client is saying right now
+
+It updates by itself as the call goes on. Drag it next to your call. Close it with its **X**, with **Pop out** or **P** again, or by pressing **End call → report**.
+
+> **When presenting, share only the meeting window or tab, not your entire screen.** The pop-out window floats above everything, so a full-screen share would show it to the client. Sharing one window or one tab keeps Simple Call private.
+
+Pop out needs Chrome or Edge 116 or later. If you do not see the **Pop out** button, your browser does not support it: use **V** (beside the call) and the **Desktop alert** option in **⚙** instead.
 
 If captions miss something, open **Transcript** and type the line. **Ask** sends it straight to the answer agents.
 
