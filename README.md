@@ -6,7 +6,7 @@
 
 **[Open Simple Call](https://simple-call-nu.vercel.app)** · **[User guide](docs/USER-GUIDE.md)** · **[Features (BRDs)](docs/brd/README.md)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Security](docs/SECURITY.md)**
 
-![Tests](https://img.shields.io/badge/tests-44%20passing-2ea44f) ![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6) ![Claude](https://img.shields.io/badge/Claude-Sonnet%20%2B%20Haiku-404040)
+![Tests](https://img.shields.io/badge/tests-49%20passing-2ea44f) ![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6) ![Claude](https://img.shields.io/badge/Claude-Sonnet%20%2B%20Haiku-404040)
 
 </div>
 
@@ -57,7 +57,7 @@ Full step-by-step: **[user guide](docs/USER-GUIDE.md)**. The public link is for 
 </tr>
 </table>
 
-**Also included:** six call modes (client status, presales, commercial, steering, standup, client interview), one-key quick actions (**A** answer, **K** clarify, **R** recap, **F** questions to ask, **Y** copy, **V** beside the call, **P** pop out), and History of published reports. Each feature has a short spec in **[docs/brd](docs/brd/README.md)**.
+**Also included:** **any number of projects**, each with its own knowledge and call mode, picked before the call; six call modes (client status, presales, commercial, steering, standup, client interview), one-key quick actions (**A** answer, **K** clarify, **R** recap, **F** questions to ask, **Y** copy, **V** beside the call, **P** pop out), and History of published reports. Each feature has a short spec in **[docs/brd](docs/brd/README.md)**.
 
 ## Run it yourself
 

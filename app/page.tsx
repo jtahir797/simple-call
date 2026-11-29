@@ -5,7 +5,8 @@ import LiveCall, { type Health } from "@/components/LiveCall";
 import Report from "@/components/Report";
 import Setup from "@/components/Setup";
 import { emailMd, load, minutesMd, psychologyMd, questionsMd, raidMd, save, streamPost } from "@/lib/client";
-import { DEMO_WORKSPACE } from "@/lib/demo";
+import ProjectBar from "@/components/ProjectBar";
+import { activeProject, addProject, EXAMPLE_ID, initStore, removeProject, setActive, switchToExample, updateActive, type ProjectStore } from "@/lib/projects";
 import { playMsgs, useCopilot, type CallState } from "@/hooks/useCopilot";
 import type { AgentEvent, AgentName, Brief, ReportSections, SavedCall, StreamMsg, Workspace } from "@/lib/types";
 
@@ -19,7 +20,10 @@ const EMPTY_REPORT: ReportSections = { minutes: "", psychology: "", raid: "", em
 
 export default function Home() {
   const [tab, setTab] = useState<Tab>("setup");
-  const [ws, setWsState] = useState<Workspace>(DEMO_WORKSPACE);
+  // All projects live in this browser; the active one is what every agent sees.
+  const [store, setStore] = useState<ProjectStore>(() => initStore(null, null));
+  const [storeWarn, setStoreWarn] = useState(false);
+  const ws = activeProject(store);
   const [history, setHistory] = useState<SavedCall[]>([]);
   const [health, setHealth] = useState<Health | null>(null);
   const cp = useCopilot(ws);
@@ -62,17 +66,61 @@ export default function Home() {
   const [briefTokens, setBriefTokens] = useState<number | null>(null);
 
   useEffect(() => {
-    // First visit: the fictional demo project is preloaded so the demo is one click away.
-    const stored = load<Workspace>("cp.ws", DEMO_WORKSPACE);
-    setWsState(stored && typeof stored.knowledge === "string" ? { ...DEMO_WORKSPACE, ...stored } : DEMO_WORKSPACE);
+    // First visit: the fictional example project is preloaded so the demo is one click away.
+    // A single workspace saved by an older version becomes the user's first project.
+    setStore(initStore(load<unknown>("cp.projects", null), load<Workspace | null>("cp.ws", null)));
     const h = load<SavedCall[]>("cp.history", []);
     setHistory(Array.isArray(h) ? h.filter((x) => x && Array.isArray(x.lines)) : []);
     fetch("/api/health").then((r) => r.json()).then(setHealth).catch(() => setHealth(null));
   }, []);
 
-  const setWs = (w: Workspace) => {
-    setWsState(w);
-    save("cp.ws", w);
+  const commit = (next: ProjectStore) => {
+    setStore(next);
+    try {
+      localStorage.setItem("cp.projects", JSON.stringify(next));
+      setStoreWarn(false);
+    } catch {
+      setStoreWarn(true); // browser storage full: the change works now but may not survive a reload
+    }
+  };
+  const setWs = (w: Workspace) => commit(updateActive(store, w));
+
+  const live = cp.demo.on || cp.mic.on;
+  // Switching project starts a fresh call screen, so answers never mix two projects.
+  const leaveCall = () => {
+    if (cp.call.lines.length && !published && !window.confirm("Switch project? The current call on screen will be cleared (published reports stay in History).")) return false;
+    cp.resetCall();
+    setReport(null);
+    setBrief(null);
+    setBriefState("idle");
+    return true;
+  };
+  const selectProject = (id: string) => {
+    if (id === store.active || !leaveCall()) return;
+    commit(setActive(store, id));
+  };
+  const newProject = () => {
+    if (!leaveCall()) return;
+    commit(addProject(store));
+    setTab("setup");
+  };
+  const deleteProject = () => {
+    if (!window.confirm(`Delete the project "${ws.projectName || "Untitled project"}" and its knowledge from this browser?`) || !leaveCall()) return;
+    commit(removeProject(store, store.active));
+  };
+  const toExample = () => {
+    const next = switchToExample(store);
+    if (store.active === EXAMPLE_ID && ws.knowledge === activeProject(next).knowledge) return true;
+    if (!leaveCall()) return false;
+    commit(next);
+    return true;
+  };
+  // The demo call and Instant replay are scripted around the fictional example project.
+  const runDemo = (kind: "demo" | "replay") => {
+    if (!toExample()) return;
+    setTab("live");
+    if (kind === "demo") cp.demo.start();
+    else cp.demo.replay();
   };
 
   const generate = useCallback(
@@ -133,11 +181,9 @@ export default function Home() {
   };
 
   const watchDemo = () => {
-    if (!ws.knowledge.trim()) setWs(DEMO_WORKSPACE);
-    setTab("live");
     const aiReady = health?.configured && !health.budget.exhausted;
-    if (aiReady) cp.demo.start();
-    else if (cp.recording) cp.demo.replay();
+    if (aiReady) runDemo("demo");
+    else if (cp.recording) runDemo("replay");
   };
 
   const publish = () => {
@@ -181,13 +227,15 @@ export default function Home() {
   };
 
   const clearAll = () => {
+    if (!window.confirm("Delete all projects, knowledge and call history from this browser?")) return;
     try {
       localStorage.removeItem("cp.ws");
+      localStorage.removeItem("cp.projects");
       localStorage.removeItem("cp.history");
       sessionStorage.removeItem("cp.code");
     } catch {}
     setHistory([]);
-    setWsState(DEMO_WORKSPACE);
+    commit(initStore(null, null));
     cp.resetCall();
     setReport(null);
     setBrief(null);
@@ -241,14 +289,24 @@ export default function Home() {
       </header>
 
       <main className="mx-auto max-w-[1200px] px-5 py-5">
-        {ws.projectName && tab !== "setup" && (
+        {(tab === "setup" || tab === "live") && (
+          <div className={tab === "live" ? "mx-auto max-w-4xl" : ""}>
+            <ProjectBar projects={store.list} active={ws} locked={live} onSelect={selectProject} onNew={newProject} onDelete={deleteProject} />
+          </div>
+        )}
+        {tab === "report" && ws.projectName && (
           <div className="no-print mb-3 text-sm text-slate-500">
             <b className="text-slate-800">{ws.projectName}</b> · {ws.clientName} · {ws.clientCompany}
           </div>
         )}
-        {tab === "setup" && <Setup ws={ws} setWs={setWs} onStart={() => setTab("live")} onClearAll={clearAll} privateModel={Boolean(health?.privateModel)} aiReady={aiReady} />}
+        {storeWarn && (
+          <div className="no-print mb-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900">
+            This browser&apos;s storage is full, so recent changes may not be kept after a reload. Delete a project you no longer need, or old reports in History.
+          </div>
+        )}
+        {tab === "setup" && <Setup ws={ws} setWs={setWs} onStart={() => setTab("live")} onClearAll={clearAll} onExample={() => toExample()} onNew={newProject} privateModel={Boolean(health?.privateModel)} aiReady={aiReady} />}
         {tab === "live" && (
-          <LiveCall ws={ws} setWs={setWs} cp={cp} health={health} onEnd={endCall} brief={brief} briefState={briefState} briefTokens={briefTokens} onBrief={prepare} />
+          <LiveCall ws={ws} setWs={setWs} cp={cp} health={health} onEnd={endCall} onDemo={runDemo} isExample={store.active === EXAMPLE_ID} brief={brief} briefState={briefState} briefTokens={briefTokens} onBrief={prepare} />
         )}
         {tab === "report" && (
           <Report

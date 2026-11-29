@@ -18,6 +18,10 @@ Simple Call can run in its own window, like any desktop app, with its own icon i
 
 The app always loads the latest version and needs an internet connection, like the website. Installing is optional: everything also works in a normal browser tab.
 
+## More than one project?
+
+Use the **Project** picker at the top of the Knowledge and Live call tabs. **+ New project** adds one; there is no limit. Each project keeps its own knowledge, About you, guardrails and call mode, so one can be a client status call and another a presales call. Before a call, pick the project: every answer then comes only from that project. You cannot switch during a call.
+
 ## Step 1. Give it your project (once, about 5 minutes)
 
 Open the **Knowledge** tab. An example project is already loaded so you can see what good looks like. Replace it with your own in one of three ways:

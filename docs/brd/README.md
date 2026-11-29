@@ -17,6 +17,7 @@ One short BRD per feature. Each one states the business need, the rules the prod
 | [10](10-replay-and-resilience.md) | Instant replay and resilience | The product keeps working when live AI is not available |
 | [11](11-private-mode.md) | Private mode | Everything runs on the user's laptop |
 | [12](12-security-and-cost.md) | Security and cost | Non-functional rules every feature must meet |
+| [13](13-projects.md) | Multiple projects | Any number of projects, each with its own knowledge and call mode |
 
 ## How to read a BRD
 
