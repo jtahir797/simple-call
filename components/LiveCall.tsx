@@ -214,6 +214,17 @@ export default function LiveCall(props: {
           <button className={`btn btn-ghost px-2.5 ${settings ? "bg-slate-100" : ""}`} onClick={() => setSettings(!settings)} title="Call settings">
             ⚙
           </button>
+          <button
+            className="btn btn-ghost"
+            onClick={() => {
+              pipRef.current?.close();
+              cp.endCall();
+            }}
+            disabled={!live}
+            title="Stop the call without writing a report. The transcript stays on screen."
+          >
+            End call
+          </button>
           <button className="btn btn-primary" onClick={props.onEnd} disabled={!call.lines.length || live}>
             End call → report
           </button>
