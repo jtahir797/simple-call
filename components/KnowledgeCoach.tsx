@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { streamPost } from "@/lib/client";
-import { buildPrompt, CHECKLIST, coverage, parseFilled } from "@/lib/checklist";
+import { useMemo, useRef, useState } from "react";
+import { download, streamPost } from "@/lib/client";
+import { buildForm, CHECKLIST, coverage, FORM_START, parseFilled, reviewForm } from "@/lib/checklist";
+import { DEMO_WORKSPACE } from "@/lib/demo";
 import type { Workspace } from "@/lib/types";
 
 type Panel = null | "ai" | "docs" | "self";
@@ -17,13 +18,51 @@ export default function KnowledgeCoach({ ws, setWs, aiReady, privateModel }: { w
   const [msg, setMsg] = useState<string | null>(null);
   const [gaps, setGaps] = useState<{ item: string; question: string }[]>([]);
   const [undo, setUndo] = useState<Workspace | null>(null);
+  const [pending, setPending] = useState<{ next: Workspace; source: string } | null>(null);
+  const [formErr, setFormErr] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const cov = useMemo(() => coverage(ws), [ws]);
-  const prompt = useMemo(() => buildPrompt(), []);
+  const review = useMemo(() => (pending ? reviewForm(ws, pending.next) : null), [ws, pending]);
+  const isExample = ws.projectName === DEMO_WORKSPACE.projectName && ws.knowledge === DEMO_WORKSPACE.knowledge;
 
   const apply = (next: Workspace, note: string) => {
     setUndo(ws);
     setWs(next);
     setMsg(note);
+  };
+
+  // Every import goes through a review step; nothing is saved until the user confirms.
+  const propose = (next: Workspace, source: string) => {
+    setMsg(null);
+    setPending({ next, source });
+  };
+  const confirm = () => {
+    if (!pending) return;
+    apply(pending.next, "Saved. Check the fields below and edit or add anything.");
+    setPending(null);
+    setPasted("");
+  };
+
+  const fname = () => `simple-call-knowledge-form${ws.projectName && !isExample ? "-" + ws.projectName.replace(/\W+/g, "-").toLowerCase() : ""}.md`;
+  const readForm = (text: string) => {
+    setFormErr(null);
+    if (!text.includes(FORM_START)) {
+      setFormErr("This file has no Simple Call form in it. Upload the file your AI returned, or paste its reply below.");
+      return;
+    }
+    const next = parseFilled(text, ws);
+    if (reviewForm(ws, next).empty) {
+      setFormErr("The form is still blank. Give it to Claude, ChatGPT or Copilot with your documents first, then upload its reply.");
+      return;
+    }
+    propose(next, "the filled form");
+  };
+  const onFormFile = async (files: FileList | null) => {
+    const f = files?.[0];
+    if (fileRef.current) fileRef.current.value = "";
+    if (!f) return;
+    if (f.size > 400_000) return setFormErr("That file is too large for a knowledge form (over 400 KB).");
+    readForm(await f.text());
   };
 
   const build = async () => {
@@ -35,7 +74,7 @@ export default function KnowledgeCoach({ ws, setWs, aiReady, privateModel }: { w
       if (m.type === "knowledge") {
         done = true;
         const d = m.data;
-        apply({ ...ws, ...d, knowledge: d.knowledge || ws.knowledge }, "Knowledge Builder filled your knowledge. Review it below.");
+        propose({ ...ws, ...d, knowledge: d.knowledge || ws.knowledge }, "the Knowledge Builder");
         setGaps(d.gaps);
       }
       if (m.type === "error") setMsg(m.message);
@@ -53,7 +92,7 @@ export default function KnowledgeCoach({ ws, setWs, aiReady, privateModel }: { w
           <div className="text-sm font-bold text-brand-800">Better knowledge, better answers</div>
           <p className="mt-1 text-sm text-slate-700">
             A complete example project is loaded below so you can see what good looks like. To use your own project you do not have to write anything from scratch:
-            let Claude or ChatGPT fill the checklist from your status report, or paste your documents here. Five minutes, once per project.
+            download the knowledge form, let Claude, ChatGPT or Copilot fill it from your documents, and upload it back. Five minutes, once per project.
           </p>
           <p className="mt-1 text-xs text-slate-500">
             {privateModel
@@ -77,7 +116,7 @@ export default function KnowledgeCoach({ ws, setWs, aiReady, privateModel }: { w
 
       <div className="grid gap-3 px-5 py-4 md:grid-cols-3">
         {([
-          ["ai", "1. Fill it with Claude or ChatGPT", "Copy our prompt, attach your status report or SOW, answer its few questions, paste the result back."],
+          ["ai", "1. Use the knowledge form (easiest)", "Download one file, give it to Claude, ChatGPT or Copilot with your documents, upload the filled file."],
           ["docs", "2. Paste documents here", "The Knowledge Builder agent structures your material and tells you what is missing."],
           ["self", "3. Answer the checklist yourself", "11 short topics with example answers. Only 3 are essential."],
         ] as [Panel, string, string][]).map(([id, t, d]) => (
@@ -93,27 +132,74 @@ export default function KnowledgeCoach({ ws, setWs, aiReady, privateModel }: { w
       </div>
 
       {panel === "ai" && (
-        <div className="grid gap-4 border-t border-slate-100 px-5 py-4 md:grid-cols-2">
-          <div>
-            <div className="label">Step 1: copy this prompt into Claude or ChatGPT, attach your project material</div>
-            <textarea readOnly className="input h-56 font-mono text-[11px]" value={prompt} />
-            <div className="mt-2 flex items-center gap-2">
-              <button className="btn btn-primary" onClick={() => { navigator.clipboard.writeText(prompt); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>
-                {copied ? "Copied" : "Copy prompt"}
+        <div className="border-t border-slate-100 px-5 py-4">
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="rounded-lg bg-slate-50 px-4 py-3">
+              <div className="text-sm font-bold text-slate-800">Step 1. Download the form</div>
+              <p className="mt-1 text-xs text-slate-500">One file with the questions, examples and instructions your AI needs.</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button className="btn btn-primary py-1.5 text-xs" onClick={() => download("simple-call-knowledge-form.md", buildForm())}>Download blank form</button>
+                {!isExample && ws.knowledge.trim() && (
+                  <button className="btn btn-ghost py-1.5 text-xs" onClick={() => download(fname(), buildForm(ws))} title="To update this project: the form comes pre-filled with what you have now">
+                    With my current answers
+                  </button>
+                )}
+              </div>
+            </div>
+            <div className="rounded-lg bg-slate-50 px-4 py-3">
+              <div className="text-sm font-bold text-slate-800">Step 2. Give it to your AI</div>
+              <p className="mt-1 text-xs text-slate-500">
+                Attach the form and your status report, SOW or recent emails to Claude, ChatGPT or Copilot. Say <i>&quot;Fill this form from my documents&quot;</i>, answer its questions, and save the filled form it returns.
+              </p>
+              <button
+                className="mt-2 text-xs font-semibold text-slate-600 underline"
+                onClick={() => { navigator.clipboard.writeText(buildForm()); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
+              >
+                {copied ? "Copied" : "Or copy the form as text"}
               </button>
-              <span className="text-xs text-slate-500">Use your company-approved AI account for real client material.</span>
+            </div>
+            <div className="rounded-lg bg-slate-50 px-4 py-3">
+              <div className="text-sm font-bold text-slate-800">Step 3. Upload the filled form</div>
+              <p className="mt-1 text-xs text-slate-500">Every field is filled for you to check. Nothing is saved until you confirm.</p>
+              <button className="btn btn-primary mt-3 py-1.5 text-xs" onClick={() => fileRef.current?.click()}>Upload filled form</button>
+              <input ref={fileRef} type="file" accept=".md,.txt,text/markdown,text/plain" className="hidden" onChange={(e) => onFormFile(e.target.files)} />
             </div>
           </div>
-          <div>
-            <div className="label">Step 2: paste the AI&apos;s final answer (from === SIMPLE CALL === to === END ===)</div>
-            <textarea className="input h-56 font-mono text-[11px]" value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength={80_000} placeholder="=== SIMPLE CALL ===&#10;PROJECT: ...&#10;--- PROFILE ---&#10;..." />
-            <button
-              className="btn btn-primary mt-2"
-              disabled={pasted.trim().length < 50}
-              onClick={() => { apply(parseFilled(pasted, ws), "Applied. Your project, profile, guardrails and knowledge were updated."); setPasted(""); }}
-            >
-              Apply to my knowledge
-            </button>
+          <details className="mt-3">
+            <summary className="cursor-pointer text-xs font-semibold text-slate-500">Or paste the AI&apos;s reply instead of uploading</summary>
+            <textarea className="input mt-2 h-40 font-mono text-[11px]" value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength={120_000} placeholder="=== SIMPLE CALL ===&#10;PROJECT: ...&#10;--- PROFILE ---&#10;..." />
+            <button className="btn btn-ghost mt-2 py-1.5 text-xs" disabled={pasted.trim().length < 50} onClick={() => readForm(pasted)}>Check the pasted form</button>
+          </details>
+          {formErr && <p className="mt-2 text-xs font-semibold text-rose-700">{formErr}</p>}
+          <p className="mt-2 text-[11px] text-slate-400">Use your company-approved AI account for real client material.</p>
+        </div>
+      )}
+
+      {pending && review && (
+        <div className="pop border-t-2 border-brand-300 bg-white px-5 py-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex-1">
+              <div className="text-sm font-bold text-slate-900">Check before saving</div>
+              <div className="text-xs text-slate-500">From {pending.source}. Changed fields are marked. You can edit everything after saving.</div>
+            </div>
+            <span className={`chip ${review.essentialsDone ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>Knowledge score after saving: {review.score}/{review.total}</span>
+          </div>
+          <table className="mt-3 w-full text-sm">
+            <tbody className="divide-y divide-slate-100">
+              {review.rows.map((r) => (
+                <tr key={r.label}>
+                  <td className="w-40 py-1.5 pr-3 text-xs font-semibold text-slate-500">{r.label}</td>
+                  <td className="py-1.5 text-slate-800">{r.value || <span className="text-slate-400">empty</span>}</td>
+                  <td className="w-20 py-1.5 text-right">{r.changed && <span className="chip bg-sky-100 text-sky-800">updated</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {review.todos > 0 && <p className="mt-2 text-xs text-amber-800">{review.todos} item{review.todos > 1 ? "s" : ""} still marked TODO. Fill them in after saving, or ask the person named.</p>}
+          {!review.essentialsDone && <p className="mt-1 text-xs text-amber-800">Some essentials are missing: about you, milestones or current status.</p>}
+          <div className="mt-3 flex gap-2">
+            <button className="btn btn-primary" onClick={confirm}>Confirm and save</button>
+            <button className="btn btn-ghost" onClick={() => setPending(null)}>Cancel</button>
           </div>
         </div>
       )}

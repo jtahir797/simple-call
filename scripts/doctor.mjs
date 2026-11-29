@@ -44,7 +44,7 @@ const root = base.replace(/\/v1$/, "");
 
 say("== Config shape (no values shown) ==");
 say("LITELLM_BASE_URL set:", !!baseRaw, "| starts with https://:", /^https:\/\//.test(baseRaw), "| ends with /v1:", /\/v1\/?$/.test(baseRaw), "| trailing slash:", /\/$/.test(baseRaw));
-say("LITELLM_API_KEY set:", !!key, "| length:", key.length, "| starts with sk-:", key.startsWith("sk-"), "| has spaces/quotes:", /[\s"']/.test(key));
+say("LITELLM_API_KEY set:", !!key);
 say("LITELLM_MODEL:", model || "(empty)", "| LITELLM_FAST_MODEL:", fast || "(empty)");
 if (!base || !key) {
   say("Base URL or key is missing, stopping.");

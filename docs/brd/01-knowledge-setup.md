@@ -13,7 +13,7 @@ Anyone preparing for a client call. No technical skills assumed.
 
 ## Scope
 
-- **In:** paste documents, file upload (.md, .txt, .csv, .json), Claude or ChatGPT prompt, guided 11-topic checklist, call context fields, guardrails, the user's authority, example project, blank start, delete all data.
+- **In:** paste documents, file upload (.md, .txt, .csv, .json), downloadable knowledge form for any AI assistant with upload and review, guided 11-topic checklist, call context fields, guardrails, the user's authority, example project, blank start, delete all data.
 - **Out:** syncing from SharePoint, Jira, Azure DevOps or GitHub (see Open items).
 
 ## Functional requirements
@@ -22,7 +22,9 @@ Anyone preparing for a client call. No technical skills assumed.
 |---|---|
 | FR-01.1 | Load a complete fictional example project on first visit so the user sees what good looks like. |
 | FR-01.2 | **Paste documents:** the Knowledge Builder agent turns pasted status reports, SOWs or emails into structured knowledge and lists up to 6 gaps as questions. |
-| FR-01.3 | **Fill with Claude or ChatGPT:** copy a ready prompt; paste the reply back; the app parses the `=== SIMPLE CALL ===` format into the right fields. |
+| FR-01.3 | **Knowledge form:** download one `.md` file with instructions for the AI, the 11-topic checklist with examples, and the form (project, client, location, call mode, name, topics, about you, guardrails, knowledge sections). Optionally pre-filled with the current answers. |
+| FR-01.3a | **Upload the filled form** (or paste it): the app reads the last `=== SIMPLE CALL ===` to `=== END ===` block, ignores unfilled `<placeholders>` and empty sections, and recognises the call mode by name. |
+| FR-01.3b | **Check before saving:** every import (form or Knowledge Builder) shows the fields that will change, the resulting Knowledge score and any TODO items; nothing is saved until the user presses *Confirm and save*. |
 | FR-01.4 | **Checklist:** 11 topics, each with its questions and an example answer. |
 | FR-01.5 | Show a Knowledge score (covered topics out of 11) and mark 3 essentials: about you and your authority, milestones, current status. |
 | FR-01.6 | Offer **Undo** after any import. |
@@ -39,7 +41,9 @@ Anyone preparing for a client call. No technical skills assumed.
 
 - **AC-01.1** Given a new browser, when the app opens, then the example project is loaded and the score shows 11/11.
 - **AC-01.2** Given a pasted status report, when the user presses *Build my knowledge*, then the fields fill, gaps are listed, and *Undo* restores the previous state.
-- **AC-01.3** Given a reply in the Simple Call format, when the user presses *Apply*, then every section lands in the matching field.
+- **AC-01.3** Given a form filled by an AI, when the user uploads it, then the review lists every changed field and the score, and after *Confirm and save* every value lands in the matching field, including the call mode.
+- **AC-01.3a** Given the blank form is uploaded unchanged, then the app says it is still blank and changes nothing.
+- **AC-01.3b** Given the user presses *Cancel* in the review, then nothing changes.
 - **AC-01.4** Given the user presses *Delete all my data*, then browser storage is cleared and the example project is reloaded.
 
 ## Dependencies

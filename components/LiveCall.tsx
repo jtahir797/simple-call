@@ -53,6 +53,8 @@ export default function LiveCall(props: {
   briefState: "idle" | "loading" | "error";
   briefTokens: number | null;
   onBrief: (agenda: string) => void;
+  onDemo: (kind: "demo" | "replay") => void;
+  isExample: boolean;
 }) {
   const { ws, cp, health } = props;
   const { call } = cp;
@@ -163,8 +165,7 @@ export default function LiveCall(props: {
   const start = (what: "captions" | "demo" | "replay") => {
     setMenu(false);
     if (what === "captions") cp.mic.start();
-    if (what === "demo") cp.demo.start();
-    if (what === "replay") cp.demo.replay();
+    if (what === "demo" || what === "replay") props.onDemo(what);
   };
 
   return (
@@ -192,8 +193,8 @@ export default function LiveCall(props: {
           {menu && !live && (
             <div className="pop absolute left-0 top-11 z-20 w-72 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
               <MenuItem title="Live captions" desc="Caption a real Teams, Meet or Zoom call" disabled={!aiReady || !cp.mic.supported} onClick={() => start("captions")} />
-              <MenuItem title="Play demo US client call" desc="Scripted 90-second call, live agents" disabled={!aiReady} onClick={() => start("demo")} />
-              {cp.recording && <MenuItem title="⚡ Instant replay" desc="A recorded real run, no AI cost" onClick={() => start("replay")} />}
+              <MenuItem title="Play demo US client call" desc={props.isExample ? "Scripted 90-second call, live agents" : "Switches to the example project"} disabled={!aiReady} onClick={() => start("demo")} />
+              {cp.recording && <MenuItem title="⚡ Instant replay" desc={props.isExample ? "A recorded real run, no AI cost" : "Recorded run on the example project"} onClick={() => start("replay")} />}
             </div>
           )}
         </div>
