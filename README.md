@@ -4,37 +4,47 @@
 
 **Know what to say on every client call.**
 
-Simple Call sits beside Teams, Meet or Zoom. When the client asks something, it shows a short, fact-checked answer you can say as it is. It reads how the client is feeling, logs the risks and promises made, and writes the minutes and recap email when the call ends.
+**[Open Simple Call](https://simple-call-nu.vercel.app)** · **[User guide](docs/USER-GUIDE.md)** · **[Features (BRDs)](docs/brd/README.md)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Security](docs/SECURITY.md)**
 
-**[Open the app](https://YOUR-APP.vercel.app)** · **[User guide](docs/USER-GUIDE.md)** · **[Features (BRDs)](docs/brd/README.md)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Security](docs/SECURITY.md)**
-
-![Tests](https://img.shields.io/badge/tests-39%20passing-2ea44f) ![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6) ![Claude](https://img.shields.io/badge/Claude-Sonnet%20%2B%20Haiku-404040)
+![Tests](https://img.shields.io/badge/tests-39%20passing-2ea44f) ![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6) ![Claude](https://img.shields.io/badge/Claude-Sonnet%20%2B%20Haiku-404040)
 
 </div>
 
+## What it is
+
+Simple Call is a copilot that sits beside your Teams, Meet or Zoom call.
+
+- **Before the call**, it tells you the 5 hardest questions the client is likely to ask, with answers.
+- **During the call**, when the client asks something, it shows **one short, fact-checked answer you can say as it is**, how the client is feeling, and the risks and promises made.
+- **After the call**, it writes the minutes, a RAID log and the recap email. You edit, approve and send.
+
+No bot joins the call, nothing is recorded, and your project stays in your own browser.
+
 ![Simple Call during a client call](public/screenshots/live-call.png)
 
-## Why Simple Call
+## Start in 3 minutes
 
-Client calls go wrong in three predictable ways:
+No install, no account, no IT ticket. Works in Chrome or Edge on Windows, Mac and Linux.
 
-| Pain | What happens today | What Simple Call does |
+| | Step | What you do |
 |---|---|---|
-| **"Is the date still real?"** | The fact sits in a status report or with someone else. The answer is slow or vague. | Finds it in your project knowledge and shows a 1 to 2 sentence answer in seconds. |
-| **"What will it cost?" "Are you SOC 2?"** | A confident guess becomes a commercial or legal problem. | Checks every date and number, flags pricing, legal and certification wording, and turns it into a polite deferral with an owner and timeframe. |
-| **Signals and paperwork** | Frustration and new risks are noticed late. Minutes, RAID and the recap email are written hours later. | Reads the client's mood live, logs risks and commitments as they are said, and drafts the full report when you press *End call*. |
+| **1** | **Open it** | Go to **[simple-call-nu.vercel.app](https://simple-call-nu.vercel.app)**. Press **▶ Try the demo call** to watch a 90-second client call. |
+| **2** | **Add your project** | On **Knowledge**, paste your latest status report and press **Build my knowledge**. It organises everything and asks only what is missing. |
+| **3** | **Start your call** | Join Teams or Meet in the browser. In Simple Call press **▶ Start → Live captions** and share the meeting tab with audio. |
+| **4** | **Say the answer** | When the client asks something, read the big answer. Green means safe to say, red **Defer** means do not promise. |
+| **5** | **Send the report** | Press **End call → report**, fix anything, then **Approve & publish** and **Email draft**. |
 
-No bot joins the call. Captions run on-device in Chrome and Edge, and your knowledge, transcripts and reports stay in your browser.
+**Want it like a desktop app?** Click **Install app** in the top bar: Simple Call gets its own icon and window. During a call press **P** to pop the answer into a small window that floats above Teams. When presenting, share only the meeting window, not your entire screen.
 
-## What you get
+Full step-by-step: **[user guide](docs/USER-GUIDE.md)**. The public link is for fictional or public material; for real client data use [private mode](#private-mode-nothing-leaves-the-laptop).
 
-| Before the call | During the call | After the call |
+## Why it helps
+
+| When the client says | Without Simple Call | With Simple Call |
 |---|---|---|
-| **Pre-call brief**: the 5 hardest questions with answers, an opening line, things to avoid, questions to ask | **Say this**: one short answer, marked Verified, Revised or Defer · **Mood**: emotion, trust and how to respond · **Logged**: risks, issues, actions, commitments | **Report**: minutes, client psychology, RAID with RAG status, recap email. Edit, approve and publish to History |
-
-Also: six call modes (client status, presales, commercial, steering, standup, client interview), one-key quick actions (**A** answer, **K** clarify, **R** recap, **F** questions to ask), a narrow *beside the call* view (**V**), a small always-on-top **pop-out answer window** (**P**), install as an app from Chrome or Edge, and a private mode where everything runs on your laptop.
-
-Each feature is specified in a short BRD: **[docs/brd](docs/brd/README.md)**.
+| **"Is the date still real?"** | The fact is in a status report or with someone else. The answer is slow or vague. | A 1 to 2 sentence answer from your project facts, in seconds. |
+| **"What will it cost?" "Are you SOC 2?"** | A confident guess becomes a commercial or legal problem. | Every date and number is checked; pricing, legal and certification questions become a polite deferral with an owner and timeframe. |
+| **"My leadership is asking why."** | Frustration and new risks are noticed late; the paperwork comes hours later. | The client's mood and how to respond, risks logged as they are said, and the report ready when you hang up. |
 
 <table>
 <tr>
@@ -42,25 +52,16 @@ Each feature is specified in a short BRD: **[docs/brd](docs/brd/README.md)**.
 <td width="50%"><img src="public/screenshots/report.png" alt="After-call report"><br/><sub>After-call report, ready to edit and publish</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="public/screenshots/knowledge.png" alt="Knowledge tab"><br/><sub>Load a project in about 5 minutes</sub></td>
+<td width="50%"><img src="public/screenshots/knowledge.png" alt="Knowledge tab"><br/><sub>Add a project once, from documents you already have</sub></td>
 <td width="50%"><img src="public/screenshots/agent-xray.png" alt="Agent steps"><br/><sub>Agent steps: see what each agent decided</sub></td>
 </tr>
 </table>
 
-## Get started
+**Also included:** six call modes (client status, presales, commercial, steering, standup, client interview), one-key quick actions (**A** answer, **K** clarify, **R** recap, **F** questions to ask, **Y** copy, **V** beside the call, **P** pop out), and History of published reports. Each feature has a short spec in **[docs/brd](docs/brd/README.md)**.
 
-### Use it in the browser (no install)
+## Run it yourself
 
-1. Open **[the app](https://YOUR-APP.vercel.app)** in Chrome or Edge. A fictional example project is already loaded.
-2. Press **▶ Try the demo call** to see a 90-second US client call with live answers.
-3. To use it for your own project, follow the **[user guide](docs/USER-GUIDE.md)**: add knowledge, prepare, start live captions, publish the report.
-4. Optional: click **Install app** in the top bar to run it in its own window. During a call, press **P** to pop the answer out into a small window that stays on top. When presenting, share only the meeting window or tab, not your entire screen.
-
-Keys: **A** answer · **K** clarify · **R** recap · **F** questions to ask · **Y** copy · **S** sound · **V** beside the call · **P** pop out.
-
-The hosted app is for fictional or public material. For real client data use private mode or a deployment approved for it.
-
-### Run it on your laptop
+### On your laptop
 
 Needs Node.js 22 or later.
 
@@ -69,7 +70,7 @@ git clone https://github.com/jtahir797/simple-call.git
 cd simple-call
 npm install
 cp .env.example .env.local      # add your AI gateway address, key and model names
-npm run dev                     # open http://localhost:3000
+npm run build && npm start      # open http://localhost:3000
 ```
 
 `.env.local` is git-ignored. Never commit a key. Run `node scripts/doctor.mjs` to check the key and models without printing them.

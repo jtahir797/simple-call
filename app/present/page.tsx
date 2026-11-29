@@ -38,6 +38,14 @@ const Node = ({ t, s, tool }: { t: string; s: string; tool?: boolean }) => (
 );
 const Arrow = () => <div className="self-center text-[22px] font-bold text-slate-300">→</div>;
 
+const STEPS: [string, string][] = [
+  ["Open the link", "simple-call-nu.vercel.app in Chrome or Edge. Nothing to install."],
+  ["Add your project", "Paste your status report. It organises the facts and asks what is missing."],
+  ["Start the call", "Join Teams or Meet in the browser, press Start, share the meeting tab."],
+  ["Say the answer", "One short answer appears. Green is safe, red Defer means don't promise."],
+  ["Send the report", "End call: minutes, RAID and recap email. Edit, approve, send."],
+];
+
 const SLIDES: { dark?: boolean; body: React.ReactNode }[] = [
   {
     dark: true,
@@ -49,12 +57,13 @@ const SLIDES: { dark?: boolean; body: React.ReactNode }[] = [
         </div>
         <div>
           <div className="text-[96px] font-black leading-none text-white">Simple Call</div>
-          <div className="mt-4 max-w-[900px] text-[34px] leading-tight text-neutral-200">
-            A team of AI agents on every client call: fact-checked answers in seconds, the client&apos;s mood read live, and the paperwork done when the call ends.
+          <div className="mt-4 max-w-[950px] text-[40px] font-bold leading-tight text-white">Know what to say on every client call.</div>
+          <div className="mt-4 max-w-[950px] text-[26px] leading-snug text-neutral-300">
+            A copilot beside Teams, Meet or Zoom. Open a link, add your project, start the call.
           </div>
         </div>
         <div className="flex items-end justify-between text-[18px] text-neutral-400">
-          <span>12 AI agents · 4 tools · live on Vercel · local-first</span>
+          <span>simple-call-nu.vercel.app · 12 AI agents · 4 tools · any browser</span>
           <span>Built by Junaid Tahir, PMO</span>
         </div>
       </div>
@@ -62,12 +71,41 @@ const SLIDES: { dark?: boolean; body: React.ReactNode }[] = [
   },
   {
     body: (
-      <div className="flex h-full flex-col gap-8">
-        <Title kicker="The problem">Every week our teams take calls with US clients. The hardest moment is a question you cannot answer on the spot.</Title>
+      <div className="grid h-full grid-cols-[1fr_1.15fr] gap-8">
+        <div className="flex flex-col gap-5">
+          <Title kicker="What it is">A copilot beside your call that tells you what to say</Title>
+          <Box title="Before the call">The <b>5 hardest questions</b> the client is likely to ask, with answers.</Box>
+          <Box title="During the call" dark><b>One short, fact-checked answer you can say as it is</b>, the client&apos;s mood, and the risks raised.</Box>
+          <Box title="After the call"><b>Minutes, RAID and the recap email</b>, written for you to edit and send.</Box>
+          <div className="text-[16px] text-slate-500">No bot joins the call · nothing is recorded · your project stays in your browser</div>
+        </div>
+        <Shot src="/screenshots/live-call.png" alt="Simple Call during a client call" />
+      </div>
+    ),
+  },
+  {
+    body: (
+      <div className="flex h-full flex-col gap-7">
+        <div className="flex items-end justify-between gap-6">
+          <Title kicker="Ready in 3 minutes">No install. No account. No IT ticket.</Title>
+          <div className="flex-none text-right">
+            <div className="text-[64px] font-black leading-none" style={{ color: RED }}>3 min</div>
+            <div className="text-[16px] text-slate-500">from link to first call</div>
+          </div>
+        </div>
+        <div className="grid grid-cols-5 gap-4">
+          {STEPS.map(([t, d], n) => (
+            <div key={t} className="flex flex-col gap-3 rounded-lg bg-slate-50 px-4 py-5">
+              <div className="grid h-12 w-12 place-items-center rounded-full text-[22px] font-black text-white" style={{ background: RED }}>{n + 1}</div>
+              <div className="text-[21px] font-bold leading-tight text-ink">{t}</div>
+              <div className="text-[16px] leading-snug text-slate-600">{d}</div>
+            </div>
+          ))}
+        </div>
         <div className="grid grid-cols-3 gap-5">
-          <Box title="Slow or vague answers">&quot;Is the date still real?&quot; The facts sit in a status report, a ticket or someone else&apos;s head.</Box>
-          <Box title="Promises nobody may make">&quot;What will it cost?&quot; &quot;Are you SOC 2?&quot; One confident answer becomes a commercial or legal problem.</Box>
-          <Box title="Signals lost">A frustrated client and a new risk are noticed late, and minutes, RAID and the recap email are written hours later, if at all.</Box>
+          <Box title="Works everywhere">Chrome or Edge on Windows, Mac and Linux. Teams, Meet and Zoom.</Box>
+          <Box title="Like a desktop app">One click on <b>Install app</b> gives it its own icon and window.</Box>
+          <Box title="Stays out of the way" dark>Press <b>P</b>: the answer pops into a small window above the meeting.</Box>
         </div>
       </div>
     ),
@@ -75,13 +113,13 @@ const SLIDES: { dark?: boolean; body: React.ReactNode }[] = [
   {
     body: (
       <div className="flex h-full flex-col gap-8">
-        <Title kicker="The solution">Feed it the project once. Simple Call works before, during and after the call.</Title>
+        <Title kicker="Why it matters">Every week our teams take calls with US clients. The hardest moment is a question you cannot answer on the spot.</Title>
         <div className="grid grid-cols-3 gap-5">
-          <Box title="Before">The <b>Strategist</b> predicts the five hardest questions, with grounded answers, landmines and an opening line.</Box>
-          <Box title="During" dark>Each client question gets a <b>fact-checked answer to say</b>, a <b>mood read</b> with how to respond now, and a <b>live risk log</b>. No bot joins the call.</Box>
-          <Box title="After">Four agents write <b>minutes, client psychology, RAID with RAG, and the recap email</b>. You edit, approve and publish.</Box>
+          <Box title="Slow or vague answers">&quot;Is the date still real?&quot; The facts sit in a status report, a ticket or someone else&apos;s head.</Box>
+          <Box title="Promises nobody may make">&quot;What will it cost?&quot; &quot;Are you SOC 2?&quot; One confident answer becomes a commercial or legal problem.</Box>
+          <Box title="Signals lost">A frustrated client and a new risk are noticed late, and minutes, RAID and the recap email are written hours later, if at all.</Box>
         </div>
-        <div className="text-[18px] text-slate-500">Six call modes: client status · presales · commercial / change request · steering · standup · client interview of our engineers.</div>
+        <div className="text-[20px] text-slate-600">Simple Call answers in seconds, checks every fact, defers what you may not promise, and does the paperwork.</div>
       </div>
     ),
   },
@@ -94,6 +132,7 @@ const SLIDES: { dark?: boolean; body: React.ReactNode }[] = [
             <li><b>Say this</b>: 1 or 2 spoken sentences, answer first, with sources and a facts-checked badge.</li>
             <li><b>Verified, revised or defer</b>: you know at a glance if it is safe to say.</li>
             <li><b>Psychology</b>: emotion, trust, what they need, how to respond.</li>
+            <li><b>Pop out</b>: the answer floats above Teams in a small window.</li>
             <li><b>Agent X-ray</b>: click any step to see what each agent decided.</li>
           </ul>
         </div>
@@ -171,7 +210,7 @@ const SLIDES: { dark?: boolean; body: React.ReactNode }[] = [
       <div className="flex h-full flex-col gap-8">
         <Title kicker="Local-first">Built to be used with real clients</Title>
         <div className="grid grid-cols-2 gap-5">
-          <Box title="Audio stays on the laptop">On-device speech in Chrome and Edge. No meeting bot joins, nothing for the client&apos;s IT to approve.</Box>
+          <Box title="Audio stays on the laptop">On-device speech in Chrome (and Edge where supported). No meeting bot joins, nothing for the client&apos;s IT to approve.</Box>
           <Box title="Both sides of the call">Shared Teams or Meet audio is captioned as the client, your mic as you, labelled automatically.</Box>
           <Box title="Data stays in the browser">Knowledge, transcripts and reports are never stored or logged on the server. Delete all with one click.</Box>
           <Box title="Private mode" dark>The same agents on a local model (Ollama) at 127.0.0.1: a real client call never leaves the machine. The public demo uses fictional data only.</Box>
@@ -211,7 +250,7 @@ const SLIDES: { dark?: boolean; body: React.ReactNode }[] = [
       <div className="flex h-full flex-col justify-between">
         <div className="text-[18px] font-bold uppercase tracking-[0.2em]" style={{ color: "#ee969d" }}>Try it in 90 seconds</div>
         <ol className="space-y-5 text-[30px] leading-snug text-white">
-          <li><b style={{ color: "#ee969d" }}>1.</b> Open the live app: the example project is already loaded.</li>
+          <li><b style={{ color: "#ee969d" }}>1.</b> Open <b>simple-call-nu.vercel.app</b>: an example project is already loaded.</li>
           <li><b style={{ color: "#ee969d" }}>2.</b> Click <b>Try the demo call</b>: a frustrated US client, live.</li>
           <li><b style={{ color: "#ee969d" }}>3.</b> Click <b>Verifier</b> on the Agent steps line to see a draft sent back.</li>
           <li><b style={{ color: "#ee969d" }}>4.</b> <b>End call → report</b>: four agents write the minutes, RAID and email.</li>
