@@ -32,7 +32,7 @@ No bot joins the call. Captions run on-device in Chrome and Edge, and your knowl
 |---|---|---|
 | **Pre-call brief**: the 5 hardest questions with answers, an opening line, things to avoid, questions to ask | **Say this**: one short answer, marked Verified, Revised or Defer · **Mood**: emotion, trust and how to respond · **Logged**: risks, issues, actions, commitments | **Report**: minutes, client psychology, RAID with RAG status, recap email. Edit, approve and publish to History |
 
-Also: six call modes (client status, presales, commercial, steering, standup, client interview), one-key quick actions (**A** answer, **K** clarify, **R** recap, **F** questions to ask), a narrow *beside the call* view (**V**), and a private mode where everything runs on your laptop.
+Also: six call modes (client status, presales, commercial, steering, standup, client interview), one-key quick actions (**A** answer, **K** clarify, **R** recap, **F** questions to ask), a narrow *beside the call* view (**V**), a small always-on-top **pop-out answer window** (**P**), install as an app from Chrome or Edge, and a private mode where everything runs on your laptop.
 
 Each feature is specified in a short BRD: **[docs/brd](docs/brd/README.md)**.
 
@@ -54,6 +54,9 @@ Each feature is specified in a short BRD: **[docs/brd](docs/brd/README.md)**.
 1. Open **[the app](https://YOUR-APP.vercel.app)** in Chrome or Edge. A fictional example project is already loaded.
 2. Press **▶ Try the demo call** to see a 90-second US client call with live answers.
 3. To use it for your own project, follow the **[user guide](docs/USER-GUIDE.md)**: add knowledge, prepare, start live captions, publish the report.
+4. Optional: click **Install app** in the top bar to run it in its own window. During a call, press **P** to pop the answer out into a small window that stays on top. When presenting, share only the meeting window or tab, not your entire screen.
+
+Keys: **A** answer · **K** clarify · **R** recap · **F** questions to ask · **Y** copy · **S** sound · **V** beside the call · **P** pop out.
 
 The hosted app is for fictional or public material. For real client data use private mode or a deployment approved for it.
 

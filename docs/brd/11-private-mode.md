@@ -27,4 +27,5 @@ Real client calls carry confidential data. Private mode runs the same product wi
 
 ## Open items
 
-A packaged desktop installer so non-technical users do not need Node.js.
+- A packaged desktop installer so non-technical users do not need Node.js.
+- Desktop app that stays hidden from screen sharing.
