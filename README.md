@@ -6,7 +6,7 @@
 
 **[Open Simple Call](https://simple-call-nu.vercel.app)** · **[User guide](docs/USER-GUIDE.md)** · **[Features (BRDs)](docs/brd/README.md)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Security](docs/SECURITY.md)**
 
-![Tests](https://img.shields.io/badge/tests-39%20passing-2ea44f) ![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6) ![Claude](https://img.shields.io/badge/Claude-Sonnet%20%2B%20Haiku-404040)
+![Tests](https://img.shields.io/badge/tests-44%20passing-2ea44f) ![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6) ![Claude](https://img.shields.io/badge/Claude-Sonnet%20%2B%20Haiku-404040)
 
 </div>
 
@@ -29,7 +29,7 @@ No install, no account, no IT ticket. Works in Chrome or Edge on Windows, Mac an
 | | Step | What you do |
 |---|---|---|
 | **1** | **Open it** | Go to **[simple-call-nu.vercel.app](https://simple-call-nu.vercel.app)**. Press **▶ Try the demo call** to watch a 90-second client call. |
-| **2** | **Add your project** | On **Knowledge**, paste your latest status report and press **Build my knowledge**. It organises everything and asks only what is missing. |
+| **2** | **Add your project** | On **Knowledge**, download the **knowledge form**, give it to Claude, ChatGPT or Copilot with your status report, and upload the filled form. Check the fields and confirm. |
 | **3** | **Start your call** | Join Teams or Meet in the browser. In Simple Call press **▶ Start → Live captions** and share the meeting tab with audio. |
 | **4** | **Say the answer** | When the client asks something, read the big answer. Green means safe to say, red **Defer** means do not promise. |
 | **5** | **Send the report** | Press **End call → report**, fix anything, then **Approve & publish** and **Email draft**. |

@@ -40,7 +40,7 @@ const Arrow = () => <div className="self-center text-[22px] font-bold text-slate
 
 const STEPS: [string, string][] = [
   ["Open the link", "simple-call-nu.vercel.app in Chrome or Edge. Nothing to install."],
-  ["Add your project", "Paste your status report. It organises the facts and asks what is missing."],
+  ["Add your project", "Download one form, let Claude or ChatGPT fill it from your documents, upload it."],
   ["Start the call", "Join Teams or Meet in the browser, press Start, share the meeting tab."],
   ["Say the answer", "One short answer appears. Green is safe, red Defer means don't promise."],
   ["Send the report", "End call: minutes, RAID and recap email. Edit, approve, send."],
@@ -223,7 +223,7 @@ const SLIDES: { dark?: boolean; body: React.ReactNode }[] = [
       <div className="flex h-full flex-col gap-7">
         <Title kicker="Safe and cost-efficient">Secured like a product, budgeted to survive judging</Title>
         <div className="grid grid-cols-2 gap-5">
-          <Box title="Security">Key only in server environment variables · same-origin check · per-IP rate limits · input caps · prompt-injection fencing · strict CSP · secret scan in CI · 39 unit tests.</Box>
+          <Box title="Security">Key only in server environment variables · same-origin check · per-IP rate limits · input caps · prompt-injection fencing · strict CSP · secret scan in CI · 44 unit tests.</Box>
           <Box title="Cost">Alert rules and small-talk filter skip the model · cache makes repeat demos free · Haiku for frequent steps · tools in plain code · capped context and replies.</Box>
           <Box title="$25 key budget, protected">Spend cap read from the gateway itself, app-wide limit under 60 calls a minute (bursts queue, never fail), circuit breaker on budget errors.</Box>
           <Box title="Never a broken demo" dark>If live AI is unavailable, the app switches to a recorded real run automatically: zero tokens, same experience.</Box>

@@ -73,7 +73,7 @@ export default function Setup({
         </div>
         <ol className="mt-4 grid gap-2 text-sm sm:grid-cols-3">
           {[
-            ["Add knowledge", "Paste notes or files below, or use the example project."],
+            ["Add knowledge", "Download the knowledge form, let your AI fill it, upload it back."],
             ["Start the call", "Live captions of Teams, Meet or Zoom, or the demo call."],
             ["Publish the report", "Review, edit, copy or email the after-call report."],
           ].map(([t, d], i) => (
