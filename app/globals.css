@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-/* SSI brand: red B91F2A, charcoal 404040, Roboto */
+/* Ocean teal accent (calm, trustworthy, clear), charcoal text, Roboto. Red is kept only for warnings (Defer, risks, errors). */
 @theme {
-  --color-brand-50: #fdf3f4;
-  --color-brand-100: #fbe4e6;
-  --color-brand-200: #f6c4c8;
-  --color-brand-300: #ee969d;
-  --color-brand-400: #e0606b;
-  --color-brand-500: #cc3742;
-  --color-brand-600: #b91f2a;
-  --color-brand-700: #9c1a23;
-  --color-brand-800: #811820;
-  --color-brand-900: #6b181e;
+  --color-brand-50: #effafc;
+  --color-brand-100: #d4f1f7;
+  --color-brand-200: #a8e0ec;
+  --color-brand-300: #6ec7da;
+  --color-brand-400: #35a8c2;
+  --color-brand-500: #1a8aa6;
+  --color-brand-600: #0e7490;
+  --color-brand-700: #0c5f77;
+  --color-brand-800: #0b4d61;
+  --color-brand-900: #0a3d4e;
   --color-ink: #1f1f1f;
   --color-charcoal: #262626;
   --color-muted: #5f5f5b;

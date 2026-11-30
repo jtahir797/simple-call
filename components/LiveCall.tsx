@@ -697,7 +697,7 @@ function MoodCard({ pulse, history }: { pulse: Pulse | null; history: Pulse[] })
         <span className="text-xs text-muted">trust {pulse.trust}</span>
         {pts.length > 1 && (
           <svg viewBox={`0 0 ${W} ${H}`} className="ml-auto h-7 w-24" role="img" aria-label="Mood over the call">
-            <path d={path} fill="none" stroke="#B91F2A" strokeWidth="2" strokeLinejoin="round" />
+            <path d={path} fill="none" stroke="#0E7490" strokeWidth="2" strokeLinejoin="round" />
           </svg>
         )}
       </div>
