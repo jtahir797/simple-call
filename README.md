@@ -10,7 +10,9 @@
 
 </div>
 
-## What it is
+**Jump to:** [What it is](#what-is-simple-call) · [The problem it solves](#the-problem-it-solves) · [How to run it](#how-to-run-it) · [How to use it](#how-to-use-it) · [Common use cases](#common-use-cases) · [How it works](#how-it-works)
+
+## What is Simple Call
 
 Simple Call is a copilot that sits beside your Teams, Meet or Zoom call.
 
@@ -22,46 +24,35 @@ No bot joins the call, nothing is recorded, and your project stays in your own b
 
 ![Simple Call during a client call](public/screenshots/live-call.png)
 
-## Start in 3 minutes
+## The problem it solves
 
-No install, no account, no IT ticket. Works in Chrome or Edge on Windows, Mac and Linux.
+On a client call you have a few seconds to answer questions you may not have the facts for. A confident guess can turn into a promise on price, dates or compliance, and the notes are written hours later from memory.
 
-| | Step | What you do |
+**One example.** The client says: *"Is the date still real? And will the extra reports cost us anything?"*
+
+| | Without Simple Call | With Simple Call |
 |---|---|---|
-| **1** | **Open it** | Go to **[simple-call-nu.vercel.app](https://simple-call-nu.vercel.app)**. Press **▶ Try the demo call** to watch a 90-second client call. |
-| **2** | **Add your project** | On **Knowledge**, download the **knowledge form**, give it to Claude, ChatGPT or Copilot with your status report, and upload the filled form. Check the fields and confirm. |
-| **3** | **Start your call** | Join Teams or Meet in the browser. In Simple Call press **▶ Start → Live captions** and share the meeting tab with audio. |
-| **4** | **Say the answer** | When the client asks something, read the big answer. Green means safe to say, red **Defer** means do not promise. |
-| **5** | **Send the report** | Press **End call → report**, fix anything, then **Approve & publish** and **Email draft**. |
+| **The date** | You look for the status report while the client waits, or answer from memory. | A 1 to 2 sentence answer from your project facts, with every date and number checked. |
+| **The price** | A guess, or a "should be fine" that is quoted back to you in an email. | The price question is recognised as a commercial promise. You get a polite deferral to say, with an owner and a timeframe, and it is marked red **Defer**. |
+| **The client's mood** | You notice the frustration late, if at all. | The mood, and how to respond to it, show next to the answer. |
+| **After the call** | Minutes and risks are written from memory, hours later. | The risks and promises were logged as they were said. The report is ready when you hang up. |
 
-**Want it like a desktop app?** Click **Install app** in the top bar: Simple Call gets its own icon and window. During a call press **P** to pop the answer into a small window that floats above Teams. When presenting, share only the meeting window, not your entire screen.
+Other cases it handles the same way: **"Are you SOC 2 certified?"** (certification wording is checked), **"My leadership is asking why."** (mood and risk are logged), and a date that lands on a US holiday (flagged).
 
-Full step-by-step: **[user guide](docs/USER-GUIDE.md)**. The public link is for fictional or public material; for real client data use [private mode](#private-mode-nothing-leaves-the-laptop).
+## How to run it
 
-## Why it helps
+Pick one. The online app needs nothing installed.
 
-| When the client says | Without Simple Call | With Simple Call |
-|---|---|---|
-| **"Is the date still real?"** | The fact is in a status report or with someone else. The answer is slow or vague. | A 1 to 2 sentence answer from your project facts, in seconds. |
-| **"What will it cost?" "Are you SOC 2?"** | A confident guess becomes a commercial or legal problem. | Every date and number is checked; pricing, legal and certification questions become a polite deferral with an owner and timeframe. |
-| **"My leadership is asking why."** | Frustration and new risks are noticed late; the paperwork comes hours later. | The client's mood and how to respond, risks logged as they are said, and the report ready when you hang up. |
+### Option 1: Use it online (3 minutes)
 
-<table>
-<tr>
-<td width="50%"><img src="public/screenshots/live-answer.png" alt="Answer card"><br/><sub>One answer to say, fact-checked, with a US holiday warning</sub></td>
-<td width="50%"><img src="public/screenshots/report.png" alt="After-call report"><br/><sub>After-call report, ready to edit and publish</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="public/screenshots/knowledge.png" alt="Knowledge tab"><br/><sub>Add a project once, from documents you already have</sub></td>
-<td width="50%"><img src="public/screenshots/agent-xray.png" alt="Agent steps"><br/><sub>Agent steps: see what each agent decided</sub></td>
-</tr>
-</table>
+Works in Chrome or Edge on Windows, Mac and Linux. No install, no account.
 
-**Also included:** **any number of projects**, each with its own knowledge and call mode, picked before the call; six call modes (client status, presales, commercial, steering, standup, client interview), one-key quick actions (**A** answer, **K** clarify, **R** recap, **F** questions to ask, **Y** copy, **V** beside the call, **P** pop out), and History of published reports. Each feature has a short spec in **[docs/brd](docs/brd/README.md)**.
+1. Open **[simple-call-nu.vercel.app](https://simple-call-nu.vercel.app)**.
+2. Press **▶ Try the demo call** to watch a 90-second client call with live answers.
 
-## Run it yourself
+Optional: click **Install app** in the top bar to give it its own icon and window. The public link is for fictional or public material. For real client data use private mode.
 
-### On your laptop
+### Option 2: Run it on your laptop
 
 Needs Node.js 22 or later.
 
@@ -75,7 +66,7 @@ npm run build && npm start      # open http://localhost:3000
 
 `.env.local` is git-ignored. Never commit a key. Run `node scripts/doctor.mjs` to check the key and models without printing them.
 
-### Private mode (nothing leaves the laptop)
+### Option 3: Private mode (nothing leaves the laptop)
 
 Install [Ollama](https://ollama.com), then:
 
@@ -85,7 +76,7 @@ cp .env.private.example .env.local
 npm install && npm run private  # open http://127.0.0.1:3000
 ```
 
-### Deploy your own
+### Option 4: Deploy your own
 
 Import the repo in [Vercel](https://vercel.com) and add these environment variables to **Production**:
 
@@ -99,6 +90,63 @@ Import the repo in [Vercel](https://vercel.com) and add these environment variab
 | `MODEL_RPM` | `55` | App-wide model calls per minute |
 
 All other settings (access code, kill switch, shared cache) are explained in [`.env.example`](.env.example).
+
+## How to use it
+
+Five steps. Full detail: **[user guide](docs/USER-GUIDE.md)**.
+
+### 1. Add your project (once)
+
+On **Knowledge**, download the **knowledge form**, give it to Claude, ChatGPT or Copilot together with your status report, and upload the filled form. Check the fields and confirm. You can keep any number of projects and pick one before each call.
+
+![Knowledge tab](public/screenshots/knowledge.png)
+
+### 2. Prepare (optional, before the call)
+
+On **Live call**, press **Prepare me for this call** for the pre-call brief: the 5 hardest questions with answers, an opening line, things to avoid and questions to ask.
+
+![Pre-call brief](public/screenshots/pre-call-brief.png)
+
+### 3. Start the call
+
+Join Teams or Meet in the browser. In Simple Call press **▶ Start → Live captions** and share the meeting tab with audio. Choose **Headphones: call audio = client, mic = me** so only the client's words trigger answers.
+
+### 4. Say the answer
+
+When the client asks something, read the big answer. Green means safe to say. Red **Defer** means do not promise: say the polite deferral instead. The mood and the logged risks sit beside it.
+
+![Answer card](public/screenshots/live-answer.png)
+
+Click any step on the **Agent steps** line to see what each agent decided, how long it took and the tokens used.
+
+![Agent steps](public/screenshots/agent-xray.png)
+
+Keys: **A** answer now · **K** clarify · **R** recap · **F** questions to ask · **Y** copy · **S** sound · **V** beside the call · **P** pop out.
+
+**Beside the call:** press **V** for a narrow view with only the answer and mood, to keep next to Teams. Press **P** to pop the answer into a small window that floats above other apps. When presenting, share only the meeting window, not your entire screen.
+
+![Beside the call](public/screenshots/beside-the-call.png)
+
+### 5. End the call and send the report
+
+Press **End call** to stop. Press **End call → report** when you want the report: minutes, client psychology, RAID log and the recap email. Fix anything, then **Approve & publish** and **Email draft**.
+
+![After-call report](public/screenshots/report.png)
+
+## Common use cases
+
+Pick the call mode that matches the call. Each mode changes how answers are worded and what is never promised.
+
+| Use case | Call mode | What Simple Call does |
+|---|---|---|
+| **Weekly status with an existing client** | Client status | Answer first, then the next step and owner. Bad news plainly, with the recovery plan. Flags requests that are really new scope. |
+| **Sales or discovery call** | Presales / discovery | Short answers from real facts, a discovery question back, honest handling of objections. Never invents features, customers or prices. |
+| **Change request, extension or rate talk** | Commercial / change request | Coaching from your own targets and limits. Every concession asks for something back. Never goes below your walk-away point. |
+| **Steering or leadership review** | Steering / leadership | Leads with the RAG status and the decision needed. Never softens a red into amber. |
+| **Daily standup** | Standup / daily sync | One short line: done, next, blocked. |
+| **Being interviewed by a client** | Client interview | Only your real experience, with short STAR outlines. Never invents experience. |
+
+Also useful: a **recap** during a long call (**R**), **questions to ask** the client right now (**F**), **History** of published reports, and each feature's short spec in **[docs/brd](docs/brd/README.md)**.
 
 ## How it works
 
