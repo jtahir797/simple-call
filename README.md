@@ -48,7 +48,7 @@ Pick whichever suits you. The online one needs nothing installed.
 Works in Chrome or Edge, on Windows, Mac or Linux. No install, no account.
 
 1. Open **[simple-call-nu.vercel.app](https://simple-call-nu.vercel.app)**.
-2. Press **▶ Try the demo call** and watch a 90-second client call with live answers.
+2. On the start screen, press **or watch a 90-second demo call** to see a client call with live answers.
 
 Want it in its own window? Click **Install app** in the top bar. The public link is for made-up or public material only. For real client data, use private mode.
 
@@ -97,45 +97,47 @@ Five easy steps. The full walkthrough is in the **[user guide](docs/USER-GUIDE.m
 
 ### 1. Add your project (once, about 5 minutes)
 
-You already have the facts: a status report, a SOW, a few emails. Simple Call turns them into the knowledge it answers from, so you never start from a blank page. Open the **Knowledge** tab and pick one of three ways.
+You already have the facts: a status report, a SOW, a few emails. Simple Call turns them into the knowledge it answers from, so you never start from a blank page. Open the **Projects** tab. It shows the 3 steps, plus two other ways.
 
-**1. Use the knowledge form (we recommend this one).** Download the form, give it to Claude along with your project details, and ask it to fill the form in. Tweak whatever you like, then upload it back on the Knowledge tab. Your project is set up.
+**1. Use the knowledge form (we recommend this one).** Download the form, give it to Claude along with your project details, and ask it to fill the form in. Tweak whatever you like, then upload it back on the Projects tab. Your project is set up.
 
-![Knowledge form: download, give it to your AI, upload](public/screenshots/knowledge-form.png)
+![Add your project in 3 steps](public/screenshots/knowledge.png)
 
-**2. Paste your documents.** Drop in your latest status report, SOW or client emails and press **Build my knowledge**. It organises them and tells you what is still missing.
+**2. Paste your documents.** Drop in your latest status report, SOW or client emails and press **Build my knowledge** (click the **Paste documents** link first). It organises them and tells you what is still missing.
 
 ![Paste documents](public/screenshots/knowledge-paste.png)
 
-**3. Answer the checklist yourself.** Click any topic to see its questions and an example answer. Good for fixing one small thing.
+**3. Answer the checklist yourself.** Open **Edit fields**, then click any topic to see its questions and an example answer. Good for fixing one small thing.
 
 ![Answer the checklist](public/screenshots/knowledge-checklist.png)
 
-You are always in charge. Before anything is saved you see every field in **Check before saving**, and nothing changes until you press **Confirm and save**. **Undo** is there afterwards. A **Knowledge score** tells you when you have enough. Later, **With my current answers** gives you the form pre-filled, so your AI only changes what is new.
+You are always in charge. Before anything is saved you see every field in **Check before saving**, and nothing changes until you press **Save project**. **Undo** is there afterwards. A **Knowledge score** tells you when you have enough. Later, **With my current answers** gives you the form pre-filled, so your AI only changes what is new.
 
 You can keep as many projects as you like, each with its own knowledge and call mode. Pick one before each call. It all stays in your browser.
 
 ### 2. Get ready (optional)
 
-On **Live call**, press **Prepare me for this call**. You get the 5 toughest questions with answers, an opening line, things to avoid and questions to ask.
+On **Calls**, press **Prepare me first**. You get the 5 toughest questions with answers, an opening line, things to avoid and questions to ask.
 
 ![Pre-call brief](public/screenshots/pre-call-brief.png)
 
 ### 3. Start the call
 
-Join Teams or Meet in your browser. In Simple Call, press **▶ Start → Live captions** and share the meeting tab with audio. Choose **Headphones: call audio = client, mic = me**, so only the client's words trigger answers and yours do not.
+Join Teams or Meet in your browser. In Simple Call, pick your project and press **Start the call**, then share the meeting tab with audio. Choose **Headphones: call audio = client, mic = me**, so only the client's words trigger answers and yours do not.
+
+![Pick the project and start the call](public/screenshots/start-screen.png)
 
 ### 4. Say the answer
 
-When the client asks something, read the big answer out loud. Green means safe to say. Red **Defer** means do not promise: say the polite line instead. The client's mood and the logged risks sit right beside it.
+When the client asks something, read the big answer out loud. Green means safe to say. Red **Don't promise, pass it on** means do not promise: say the polite line instead. The client's mood and the logged risks sit right beside it.
 
 ![Answer card](public/screenshots/live-answer.png)
 
-Curious how it got there? Click any step on the **Agent steps** line to see what each agent decided, how long it took and what it cost in tokens.
+Curious how it got there? Click **Show steps**, then any step, to see what each agent decided, how long it took and what it cost in tokens.
 
 ![Agent steps](public/screenshots/agent-xray.png)
 
-Handy keys: **A** answer now · **K** clarify · **R** recap · **F** questions to ask · **Y** copy · **S** sound · **V** beside the call · **P** pop out.
+Handy keys: **A** answer now · **K** what did they mean · **R** recap · **F** what to ask · **Y** copy · **S** sound · **V** beside the call · **P** pop out.
 
 Press **V** for a slim view with just the answer and mood, to park next to Teams. Press **P** to pop the answer into a small window that floats above your other apps.
 
@@ -145,7 +147,7 @@ Press **V** for a slim view with just the answer and mood, to park next to Teams
 
 ### 5. End the call and send the report
 
-Press **End call** to stop. If you want the write-up, press **End call → report**: you get the minutes, client psychology, RAID log and recap email. Fix anything you like, then **Approve & publish** and **Email draft**.
+Press **End call** to stop. If you want the write-up, press **Write the report**: you get the minutes, client psychology, RAID log and recap email. Fix anything you like, then **Approve and send recap**.
 
 ![After-call report](public/screenshots/report.png)
 
@@ -162,7 +164,7 @@ Pick the call mode that matches your call. Each one changes how answers are word
 | **A daily standup** | Standup / daily sync | One short line: done, next, blocked. |
 | **An interview with a client** | Client interview | Only your real experience, with short STAR outlines. Never invents any. |
 
-Also handy: a **recap** during a long call (**R**), **questions to ask** the client right now (**F**), **History** of your published reports, and a short spec for every feature in **[docs/brd](docs/brd/README.md)**.
+Also handy: a **recap** during a long call (**R**), **what to ask** the client right now (**F**), **History** of your published reports, and a short spec for every feature in **[docs/brd](docs/brd/README.md)**.
 
 ## How it works
 

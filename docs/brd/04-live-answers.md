@@ -20,8 +20,8 @@ Client line → Alert rules → Listener + Planner → Knowledge search → Answ
 | FR-04.3 | The Answer agent writes **1 or 2 spoken sentences, under 40 words, answer first**, plus up to 3 key points, sources, confidence and an optional question to ask back. |
 | FR-04.4 | FactCheck checks every date and number against the knowledge, scans for pricing, certification, legal and guarantee wording, and flags US holidays and weekends. |
 | FR-04.5 | The Verifier approves, or sends the draft back once with at most 3 issues; the Answer agent revises. |
-| FR-04.6 | The card shows the question, the answer in large type, a verdict (Verified, Revised, Check first, Defer), facts checked, Copy, and Details (key points, ask back, verifier notes, original draft, sources). |
-| FR-04.7 | Earlier answers stay available in a collapsed list. |
+| FR-04.6 | The card shows the question, the answer in large type, a plain-words verdict (Safe to say, Corrected safe to say, Check before saying, Don't promise pass it on), facts checked, Copy, and Why this answer (key points, ask back, verifier notes, original draft, sources). |
+| FR-04.7 | Earlier answers stay available in a collapsed list (Earlier answers). |
 | FR-04.8 | Each step is visible on the *Agent steps* line; clicking a step opens its Agent X-ray. |
 
 ## Business rules

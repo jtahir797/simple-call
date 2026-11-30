@@ -7,7 +7,7 @@ Simple Call is a Next.js app. The browser handles the screen, on-device speech a
 ```mermaid
 flowchart LR
   subgraph Laptop["User's laptop (browser)"]
-    UI["Simple Call UI<br/>Knowledge · Live call · Report"]
+    UI["Simple Call UI<br/>Calls · Projects · Report"]
     STT["On-device speech<br/>(Chrome / Edge)"]
     LS[("Browser storage<br/>knowledge, transcripts, reports")]
     CALL["Teams / Meet tab audio<br/>+ microphone"]
@@ -126,7 +126,7 @@ flowchart LR
 
 ```
 app/
-  page.tsx               the app: Knowledge, Live call, Report, History
+  page.tsx               the app: Calls, Projects, Report, History
   present/page.tsx       the presentation (also exported to docs/Simple-Call-Presentation.pdf)
   api/orchestrate        Conductor: live agent chain per transcript line
   api/prep               Strategist

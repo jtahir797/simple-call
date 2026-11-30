@@ -1,6 +1,6 @@
 # 01 · Knowledge setup
 
-| Feature | Knowledge tab | Status | Live |
+| Feature | Projects screen | Status | Live |
 |---|---|---|---|
 
 ## Purpose
@@ -24,7 +24,7 @@ Anyone preparing for a client call. No technical skills assumed.
 | FR-01.2 | **Paste documents:** the Knowledge Builder agent turns pasted status reports, SOWs or emails into structured knowledge and lists up to 6 gaps as questions. |
 | FR-01.3 | **Knowledge form:** download one `.md` file with instructions for the AI, the 11-topic checklist with examples, and the form (project, client, location, call mode, name, topics, about you, guardrails, knowledge sections). Optionally pre-filled with the current answers. |
 | FR-01.3a | **Upload the filled form** (or paste it): the app reads the last `=== SIMPLE CALL ===` to `=== END ===` block, ignores unfilled `<placeholders>` and empty sections, and recognises the call mode by name. |
-| FR-01.3b | **Check before saving:** every import (form or Knowledge Builder) shows the fields that will change, the resulting Knowledge score and any TODO items; nothing is saved until the user presses *Confirm and save*. |
+| FR-01.3b | **Check before saving:** every import (form or Knowledge Builder) shows the fields that will change, the resulting Knowledge score and any TODO items; nothing is saved until the user presses *Save project*. |
 | FR-01.4 | **Checklist:** 11 topics, each with its questions and an example answer. |
 | FR-01.5 | Show a Knowledge score (covered topics out of 11) and mark 3 essentials: about you and your authority, milestones, current status. |
 | FR-01.6 | Offer **Undo** after any import. |

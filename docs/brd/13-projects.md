@@ -16,8 +16,8 @@ Most people run more than one client or opportunity. Each needs its own facts, g
 
 | ID | Requirement |
 |---|---|
-| FR-13.1 | A **Project** picker on the Knowledge and Live call tabs lists every project with its call mode. |
-| FR-13.2 | **+ New project** adds a blank project and opens the Knowledge tab. There is no limit on the number of projects. |
+| FR-13.1 | The Calls start screen shows every project as a card (name, client, call mode and a readiness bar: *Ready*, or *Add N essentials*); the Projects screen has a **Project** picker. |
+| FR-13.2 | **New project** adds a blank project and opens the Projects screen. There is no limit on the number of projects. |
 | FR-13.3 | Every agent, the pre-call brief, the report and History use only the active project. |
 | FR-13.4 | Each project keeps its own call mode, so one can be a client status call and another presales or discovery. |
 | FR-13.5 | **Delete** removes a project after confirmation. The last project is replaced by a blank one, never left empty. |
