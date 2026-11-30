@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple Call: pick the project</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Roboto,system-ui,sans-serif;color:#1F1F1F;background:#F7F7F5}
+a{color:#B91F2A}a:hover{color:#8E1720}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-direction: column; background: #F7F7F5">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 32px; background: #FFFFFF; border-bottom: 1px solid #ECECEA">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 32px; height: 32px; background: #B91F2A; color: #FFFFFF; display: grid; place-items: center; font-weight: 900; font-size: 13px">SC</div>
+      <span style="font-weight: 700; font-size: 17px">Simple Call</span>
+    </div>
+    <nav style="display: flex; gap: 4px; margin-left: 24px" aria-label="Sections">
+      <a href="#" style="padding: 10px 14px; border-radius: 8px; background: #F1F1EE; color: #1F1F1F; font-size: 14px; font-weight: 500; text-decoration: none">Calls</a>
+      <a href="#" style="padding: 10px 14px; border-radius: 8px; color: #5F5F5B; font-size: 14px; text-decoration: none">Projects</a>
+      <a href="#" style="padding: 10px 14px; border-radius: 8px; color: #5F5F5B; font-size: 14px; text-decoration: none">History</a>
+    </nav>
+    <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #146C3A">
+      <span style="width: 9px; height: 9px; border-radius: 50%; background: #1E8E4E"></span>AI ready
+    </span>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; box-sizing: border-box; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 28px">
+    <div>
+      <h1 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Who is your next call with?</h1>
+      <p style="margin: 10px 0 0; font-size: 17px; color: #5F5F5B">Pick the project. Answers come only from its knowledge.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <button style="text-align: left; padding: 22px; border-radius: 16px; background: #FFFFFF; border: 2px solid #B91F2A; cursor: pointer; display: flex; flex-direction: column; gap: 10px; color: #1F1F1F">
+        <span style="display: flex; align-items: center; gap: 8px">
+          <span style="font-size: 18px; font-weight: 700">FleetTrack 2.0</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B91F2A" stroke-width="2.5" style="margin-left: auto" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+        </span>
+        <span style="font-size: 14px; color: #5F5F5B">Megan Carter · Harborline Logistics</span>
+        <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F1F1EE; font-size: 12px; color: #3D3D3A">Client status call</span>
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #146C3A"><span style="flex: 1; height: 4px; border-radius: 4px; background: #1E8E4E"></span>Ready</span>
+      </button>
+
+      <button style="text-align: left; padding: 22px; border-radius: 16px; background: #FFFFFF; border: 2px solid #ECECEA; cursor: pointer; display: flex; flex-direction: column; gap: 10px; color: #1F1F1F">
+        <span style="font-size: 18px; font-weight: 700">Simple Call pitch</span>
+        <span style="font-size: 14px; color: #5F5F5B">Agent-A-Thon judges · SSI</span>
+        <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F1F1EE; font-size: 12px; color: #3D3D3A">Presales / discovery</span>
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #146C3A"><span style="flex: 1; height: 4px; border-radius: 4px; background: #1E8E4E"></span>Ready</span>
+      </button>
+
+      <button style="text-align: left; padding: 22px; border-radius: 16px; background: #FFFFFF; border: 2px solid #ECECEA; cursor: pointer; display: flex; flex-direction: column; gap: 10px; color: #1F1F1F">
+        <span style="font-size: 18px; font-weight: 700">Atlas CRM</span>
+        <span style="font-size: 14px; color: #5F5F5B">Dana Fox · Northpeak</span>
+        <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F1F1EE; font-size: 12px; color: #3D3D3A">Steering review</span>
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #7A4505"><span style="flex: 1; height: 4px; border-radius: 4px; background: #ECECEA; display: flex"><span style="width: 55%; border-radius: 4px; background: #D98B1E"></span></span>Add 2 essentials</span>
+      </button>
+
+      <button style="text-align: left; padding: 22px; border-radius: 16px; background: transparent; border: 2px dashed #D6D6D2; cursor: pointer; display: flex; align-items: center; gap: 12px; color: #3D3D3A; min-height: 150px">
+        <span style="width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        </span>
+        <span><span style="display: block; font-weight: 700; font-size: 16px">New project</span><span style="font-size: 13px; color: #5F5F5B">Ready in about 3 minutes</span></span>
+      </button>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px">
+      <button style="min-height: 56px; padding: 0 32px; border: 0; border-radius: 14px; background: #B91F2A; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        Start the call
+      </button>
+      <button style="min-height: 56px; padding: 0 24px; border: 1px solid #E2E2DF; border-radius: 14px; background: #FFFFFF; color: #1F1F1F; font-size: 16px; font-weight: 500; cursor: pointer">Prepare me first</button>
+      <a href="#" style="margin-left: 8px; font-size: 15px">or watch a 90-second demo call</a>
+    </div>
+    <p style="margin: 0; font-size: 14px; color: #5F5F5B">Join the meeting in Chrome or Edge, then share the meeting tab with audio. No bot joins, nothing is recorded.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
