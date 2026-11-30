@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 // The pitch deck lives inside the app (open /present) and is exported to docs/Simple-Call-Presentation.pdf.
 // Arrow keys or click to move. Print or "Save as PDF" gives one slide per page.
 
-const RED = "#b91f2a";
+const RED = "#0e7490";
 
 function Title({ kicker, children }: { kicker?: string; children: React.ReactNode }) {
   return (
@@ -31,7 +31,7 @@ function Shot({ src, alt }: { src: string; alt: string }) {
 }
 
 const Node = ({ t, s, tool }: { t: string; s: string; tool?: boolean }) => (
-  <div className={`flex flex-col justify-center rounded-lg border-2 px-3 py-2 text-center ${tool ? "border-sky-300 bg-sky-50" : "border-[#b91f2a] bg-white"}`}>
+  <div className={`flex flex-col justify-center rounded-lg border-2 px-3 py-2 text-center ${tool ? "border-sky-300 bg-sky-50" : "border-[#0e7490] bg-white"}`}>
     <div className="text-[15px] font-bold text-ink">{t}</div>
     <div className="text-[11.5px] leading-tight text-slate-500">{s}</div>
   </div>
@@ -248,12 +248,12 @@ const SLIDES: { dark?: boolean; body: React.ReactNode }[] = [
     dark: true,
     body: (
       <div className="flex h-full flex-col justify-between">
-        <div className="text-[18px] font-bold uppercase tracking-[0.2em]" style={{ color: "#ee969d" }}>Try it in 90 seconds</div>
+        <div className="text-[18px] font-bold uppercase tracking-[0.2em]" style={{ color: "#6ec7da" }}>Try it in 90 seconds</div>
         <ol className="space-y-5 text-[30px] leading-snug text-white">
-          <li><b style={{ color: "#ee969d" }}>1.</b> Open <b>simple-call-nu.vercel.app</b>: an example project is already loaded.</li>
-          <li><b style={{ color: "#ee969d" }}>2.</b> Click <b>or watch a 90-second demo call</b>: a frustrated US client, live.</li>
-          <li><b style={{ color: "#ee969d" }}>3.</b> Click <b>Verifier</b> on the Agent steps line to see a draft sent back.</li>
-          <li><b style={{ color: "#ee969d" }}>4.</b> <b>End call</b>, then <b>Write the report</b>: four agents write the minutes, RAID and email.</li>
+          <li><b style={{ color: "#6ec7da" }}>1.</b> Open <b>simple-call-nu.vercel.app</b>: an example project is already loaded.</li>
+          <li><b style={{ color: "#6ec7da" }}>2.</b> Click <b>or watch a 90-second demo call</b>: a frustrated US client, live.</li>
+          <li><b style={{ color: "#6ec7da" }}>3.</b> Click <b>Verifier</b> on the Agent steps line to see a draft sent back.</li>
+          <li><b style={{ color: "#6ec7da" }}>4.</b> <b>End call</b>, then <b>Write the report</b>: four agents write the minutes, RAID and email.</li>
         </ol>
         <div className="flex items-end justify-between text-[18px] text-neutral-400">
           <span>Architecture, user guide and security notes: in the GitHub repo, docs/</span>

@@ -50,7 +50,7 @@ export default function StartScreen(props: {
               <span className="flex items-center gap-2">
                 <span className="text-[18px] font-bold">{p.projectName || "Untitled project"}</span>
                 {on && (
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B91F2A" strokeWidth="2.5" className="ml-auto" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7490" strokeWidth="2.5" className="ml-auto" aria-hidden="true">
                     <path d="M5 12l5 5 9-10" />
                   </svg>
                 )}
