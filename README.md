@@ -97,7 +97,17 @@ Five steps. Full detail: **[user guide](docs/USER-GUIDE.md)**.
 
 ### 1. Add your project (once)
 
-On **Knowledge**, download the **knowledge form**, give it to Claude, ChatGPT or Copilot together with your status report, and upload the filled form. Check the fields and confirm. You can keep any number of projects and pick one before each call.
+Adding your project takes about 5 minutes, and you do not have to type it all in. You already have the facts in a status report, SOW or emails. Simple Call turns them into the knowledge it answers from. On the **Knowledge** tab, pick the way that suits you:
+
+| Way | What you do | Good for |
+|---|---|---|
+| **Knowledge form** (easiest) | Click **Use the knowledge form**, then **Download blank form**. Give that one file to Claude, ChatGPT or Copilot with your documents and say *"Fill this form from my documents"*. Upload the filled form. | Starting a project from your existing documents |
+| **Paste documents** | Paste your latest status report, SOW or client emails and press **Build my knowledge**. It organises them and lists the few questions still missing. | A quick start with no other tool |
+| **Answer the checklist** | Click any topic to see its questions and an example answer. | Adding or fixing one topic |
+
+You stay in control: you review every field in **Check before saving** and press **Confirm and save**, and nothing changes until you do. **Undo** is there afterwards. A **Knowledge score** shows what is covered, so you know when you have enough. To update a project later, use **With my current answers**: the form comes pre-filled and the AI changes only what is new.
+
+You can keep any number of projects, each with its own knowledge and call mode, and pick one before each call. Everything stays in your browser.
 
 ![Knowledge tab](public/screenshots/knowledge.png)
 
@@ -123,7 +133,9 @@ Click any step on the **Agent steps** line to see what each agent decided, how l
 
 Keys: **A** answer now · **K** clarify · **R** recap · **F** questions to ask · **Y** copy · **S** sound · **V** beside the call · **P** pop out.
 
-**Beside the call:** press **V** for a narrow view with only the answer and mood, to keep next to Teams. Press **P** to pop the answer into a small window that floats above other apps. When presenting, share only the meeting window, not your entire screen.
+**Beside the call:** press **V** for a narrow view with only the answer and mood, to keep next to Teams. Press **P** to pop the answer into a small window that floats above other apps.
+
+**Presenting your screen?** The pop-out window is for your eyes only, as long as you share a single window or browser tab, which is what most people do on Teams, Meet and Zoom. Windows and tabs that are not shared do not appear to the audience, so the pop-out stays private. If you share your **entire screen**, the audience would see it, because it floats above everything. So share only the meeting window or tab, and the pop-out stays hidden from them.
 
 ![Beside the call](public/screenshots/beside-the-call.png)
 
