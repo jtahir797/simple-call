@@ -1,5 +1,5 @@
 /**
- * Generates the app icons in public/icons/ with Playwright: a red square with a white bold "SC".
+ * Generates the app icons in public/icons/ with Playwright: a teal square with a white bold "SC".
  * The Roboto font file already in node_modules is embedded, so the result does not depend on installed fonts.
  *
  *   npx playwright install chromium   (once)
@@ -26,7 +26,7 @@ async function main() {
     const p = await b.newPage({ viewport: { width: i.size, height: i.size }, deviceScaleFactor: 1 });
     await p.setContent(`<!doctype html><html><head><style>
       @font-face { font-family: R; src: url(data:font/woff2;base64,${FONT}) format("woff2"); font-weight: 100 900; }
-      html, body { margin: 0; width: ${i.size}px; height: ${i.size}px; background: #b91f2a; }
+      html, body { margin: 0; width: ${i.size}px; height: ${i.size}px; background: #0e7490; }
       body { display: grid; place-items: center; }
       span { font: 900 ${Math.round(i.size * i.text)}px/1 R, Arial, sans-serif; color: #fff; letter-spacing: -0.02em; }
     </style></head><body><span>SC</span></body></html>`);
