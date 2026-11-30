@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple Call: live call</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Roboto,system-ui,sans-serif;color:#1F1F1F;background:#F7F7F5}
+a{color:#B91F2A}a:hover{color:#8E1720}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-direction: column; background: #F7F7F5">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 32px; background: #FFFFFF; border-bottom: 1px solid #ECECEA">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 32px; height: 32px; background: #B91F2A; color: #FFFFFF; display: grid; place-items: center; font-weight: 900; font-size: 13px">SC</div>
+      <span style="font-weight: 700; font-size: 17px">Simple Call</span>
+    </div>
+    <button style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #E2E2DF; border-radius: 999px; background: #FAFAF9; font-size: 14px; color: #1F1F1F; cursor: pointer" aria-label="Project: FleetTrack 2.0, client status call. Locked during the call">
+      <span style="font-weight: 700">FleetTrack 2.0</span>
+      <span style="color: #5F5F5B">Client status call</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F5F5B" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+    </button>
+    <div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3D3D3A">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: {{accent}}"></span>
+        Listening <span style="font-variant-numeric: tabular-nums; color: #5F5F5B">12:48</span>
+      </span>
+      <button style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid #E2E2DF; border-radius: 10px; background: #FFFFFF; font-size: 14px; color: #1F1F1F; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><rect x="12" y="11" width="7" height="5" rx="1"></rect></svg>
+        Pop out
+      </button>
+      <button style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #262626; color: #FFFFFF; font-size: 14px; font-weight: 500; cursor: pointer">End call</button>
+    </div>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 860px; margin: 0 auto; box-sizing: border-box; padding: 48px 24px 32px; display: flex; flex-direction: column; gap: 20px">
+
+    <p style="margin: 0; font-size: 15px; color: #5F5F5B">Megan asked: <span style="color: #1F1F1F">Is February 15th still real, or should I tell my leadership it is slipping?</span></p>
+
+    <section style="background: #FFFFFF; border-radius: 20px; padding: 32px 36px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 12px 32px rgba(0,0,0,0.05)" aria-label="Answer to say">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px">
+        <span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #E7F5EC; color: #146C3A; font-size: 13px; font-weight: 700">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+          Safe to say
+        </span>
+        <span style="font-size: 13px; color: #5F5F5B">3 of 3 facts checked</span>
+      </div>
+      <p style="margin: 0; font-size: 30px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; color: #141414">Yes, 15 February is still the plan. The demo moved to 4 December because the sandbox credentials arrived nine days late, and I will send you the recovery plan in writing within 24 hours.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px">
+        <button style="min-height: 44px; padding: 0 16px; border: 1px solid #E2E2DF; border-radius: 10px; background: #FFFFFF; font-size: 14px; color: #1F1F1F; cursor: pointer">Copy</button>
+        <button style="min-height: 44px; padding: 0 16px; border: 1px solid #E2E2DF; border-radius: 10px; background: #FFFFFF; font-size: 14px; color: #1F1F1F; cursor: pointer">Why this answer</button>
+        <span style="display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 13px; color: #1D4E89">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+          15 Feb 2027 is Presidents' Day in the US
+        </span>
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+      <section style="background: #FFFFFF; border-radius: 16px; padding: 18px 22px" aria-label="Client mood">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="font-size: 13px; color: #5F5F5B">Mood</span>
+          <span style="font-weight: 700; font-size: 16px; color: #A15C07">Frustrated, easing</span>
+          <svg width="96" height="28" viewBox="0 0 96 28" style="margin-left: auto" role="img" aria-label="Mood rising over the call"><path d="M2 22 L20 24 L38 18 L56 19 L74 12 L94 8" fill="none" stroke="#B91F2A" stroke-width="2" stroke-linejoin="round"></path></svg>
+        </div>
+        <p style="margin: 8px 0 0; font-size: 15px; color: #3D3D3A">Acknowledge the slip first, then give the date.</p>
+      </section>
+      <section style="background: #FFFFFF; border-radius: 16px; padding: 18px 22px" aria-label="Logged so far">
+        <div style="font-size: 13px; color: #5F5F5B">Logged so far</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px">
+          <span style="padding: 4px 10px; border-radius: 999px; background: #FBE9EA; color: #8E1720; font-size: 13px; font-weight: 500">2 risks</span>
+          <span style="padding: 4px 10px; border-radius: 999px; background: #FDF1DE; color: #7A4505; font-size: 13px; font-weight: 500">1 issue</span>
+          <span style="padding: 4px 10px; border-radius: 999px; background: #E6EFFA; color: #1D4E89; font-size: 13px; font-weight: 500">1 commitment</span>
+        </div>
+      </section>
+    </div>
+
+    <p style="margin: 4px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #5F5F5B; font-style: italic">
+      <span style="width: 7px; height: 7px; border-radius: 50%; background: #B91F2A"></span>
+      Megan: "and what would offline mode cost us if we added it now..."
+    </p>
+
+    <nav style="margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px" aria-label="Quick actions">
+      <button style="min-height: 48px; border: 1px solid #E2E2DF; border-radius: 12px; background: #FFFFFF; font-size: 14px; color: #1F1F1F; cursor: pointer">Answer now <span style="color: #5F5F5B; font-size: 12px">A</span></button>
+      <button style="min-height: 48px; border: 1px solid #E2E2DF; border-radius: 12px; background: #FFFFFF; font-size: 14px; color: #1F1F1F; cursor: pointer">What did they mean? <span style="color: #5F5F5B; font-size: 12px">K</span></button>
+      <button style="min-height: 48px; border: 1px solid #E2E2DF; border-radius: 12px; background: #FFFFFF; font-size: 14px; color: #1F1F1F; cursor: pointer">Recap <span style="color: #5F5F5B; font-size: 12px">R</span></button>
+      <button style="min-height: 48px; border: 1px solid #E2E2DF; border-radius: 12px; background: #FFFFFF; font-size: 14px; color: #1F1F1F; cursor: pointer">What to ask <span style="color: #5F5F5B; font-size: 12px">F</span></button>
+    </nav>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; color: #5F5F5B">
+      <span>7 agents worked on this answer in 3.2 s</span>
+      <a href="#">Show steps</a>
+      <a href="#">Transcript</a>
+      <span style="margin-left: auto">Tell the client an AI note-taker is in use</span>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B91F2A","options":["#B91F2A","#146C3A","#1D4E89"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#B91F2A' };
+  }
+}
+</script>
+</body>
+</html>

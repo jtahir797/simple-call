@@ -14,7 +14,7 @@ Real client calls carry confidential data. Private mode runs the same product wi
 | FR-11.1 | `npm run private` builds and serves the app on 127.0.0.1 only. |
 | FR-11.2 | The agents call a local OpenAI-compatible model (Ollama) set in `.env.local` from `.env.private.example`. |
 | FR-11.3 | `LLM_JSON_MODE=1` forces JSON output for local models. |
-| FR-11.4 | The header shows *Private mode*; the Knowledge tab says nothing leaves the laptop. |
+| FR-11.4 | The header shows *Private mode*; the Projects screen says nothing leaves the laptop. |
 
 ## Business rules
 

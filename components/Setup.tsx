@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { KNOWLEDGE_TEMPLATE } from "@/lib/demo";
 import { getMode, MODES } from "@/lib/modes";
-import KnowledgeCoach from "./KnowledgeCoach";
+import KnowledgeCoach, { KnowledgeChecklist } from "./KnowledgeCoach";
 import { chunkKnowledge } from "@/lib/retrieve";
 import type { Workspace } from "@/lib/types";
 
@@ -48,6 +48,7 @@ export default function Setup({
   aiReady: boolean;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
+  const [editOpen, setEditOpen] = useState(false);
   const chunks = useMemo(() => chunkKnowledge(ws.knowledge), [ws.knowledge]);
   const set = (k: keyof Workspace) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setWs({ ...ws, [k]: e.target.value });
 
@@ -64,43 +65,28 @@ export default function Setup({
   };
 
   return (
-    <div className="space-y-5">
-      <div className="card px-6 py-5">
-        <div className="flex flex-wrap items-start gap-4">
-          <div className="min-w-[18rem] flex-1">
-            <h2 className="text-xl font-bold text-slate-900">Know what to say on every client call.</h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Add your project once. During the call, Simple Call shows a short, fact-checked answer to say, how the client is feeling, and the risks raised. After the call, it writes the minutes, RAID log and follow-up email for you to edit.
-            </p>
-          </div>
-          <button className="btn btn-primary" onClick={onStart} disabled={!ws.knowledge.trim()}>Go to live call →</button>
-        </div>
-        <ol className="mt-4 grid gap-2 text-sm sm:grid-cols-3">
-          {[
-            ["Add knowledge", "Download the knowledge form, let your AI fill it, upload it back."],
-            ["Start the call", "Live captions of Teams, Meet or Zoom, or the demo call."],
-            ["Publish the report", "Review, edit, copy or email the after-call report."],
-          ].map(([t, d], i) => (
-            <li key={t} className="flex gap-2.5 rounded-lg bg-slate-50 px-3 py-2.5">
-              <span className="grid h-5 w-5 flex-none place-items-center bg-brand-600 text-[11px] font-bold text-white">{i + 1}</span>
-              <span><b className="text-slate-800">{t}</b><span className="block text-xs text-slate-500">{d}</span></span>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-xs">
-          <button className="btn btn-ghost py-1 text-xs" onClick={onNew}>+ New project</button>
-          <button className="btn btn-ghost py-1 text-xs" onClick={onExample}>Open example project</button>
-          <button className="btn btn-ghost py-1 text-xs text-rose-600" onClick={onClearAll}>Delete all my data</button>
-          <span className={`ml-auto ${privateModel ? "font-semibold text-emerald-700" : "text-slate-500"}`}>
-            {privateModel
-              ? "Private mode: the AI model runs on this machine. Nothing leaves the laptop."
-              : "Your data stays in this browser. Audio is captioned on-device where supported. Use fictional data on the public demo."}
-          </span>
-        </div>
+    <div className="mx-auto max-w-[1040px] space-y-7 pt-2 sm:pt-6">
+      <KnowledgeCoach ws={ws} setWs={setWs} aiReady={aiReady} privateModel={privateModel} onEditFields={() => setEditOpen(true)} />
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <button className="btn btn-primary" onClick={onStart} disabled={!ws.knowledge.trim()}>Go to Calls</button>
+        <button className="btn btn-ghost" onClick={onExample}>Open example project</button>
+        <button className="btn btn-ghost text-bad" onClick={onClearAll}>Delete all my data</button>
+        <span className={`ml-auto text-sm ${privateModel ? "font-semibold text-ok" : "text-muted"}`}>
+          {privateModel
+            ? "Private mode: the AI model runs on this machine. Nothing leaves the laptop."
+            : "Your data stays in this browser. Audio is captioned on-device where supported. Use fictional data on the public demo."}
+        </span>
       </div>
 
-      <KnowledgeCoach ws={ws} setWs={setWs} aiReady={aiReady} privateModel={privateModel} />
-
+      <section aria-label="Edit fields">
+        <button className="flex min-h-[44px] items-center gap-2 text-[17px] font-bold" onClick={() => setEditOpen(!editOpen)} aria-expanded={editOpen}>
+          <span className="text-muted">{editOpen ? "▾" : "▸"}</span> Edit fields
+          <span className="text-sm font-normal text-muted">Call context, About you, guardrails, knowledge and the checklist</span>
+        </button>
+        {editOpen && (
+          <div className="mt-4 space-y-5">
+            <KnowledgeChecklist ws={ws} setWs={setWs} />
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="card space-y-4 p-5">
           <div className="text-sm font-bold">Call context</div>
@@ -116,12 +102,12 @@ export default function Setup({
               <select className="input" value={ws.mode ?? "client"} onChange={(e) => setWs({ ...ws, mode: e.target.value })}>
                 {MODES.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
               </select>
-              <p className="mt-1 text-[11px] text-slate-500">{getMode(ws.mode).purpose}</p>
+              <p className="mt-1 text-[11px] text-muted">{getMode(ws.mode).purpose}</p>
             </div>
             <div>
               <label className="label">Your name and how captions mishear it</label>
               <input className="input" value={ws.myName ?? ""} onChange={set("myName")} placeholder="Sara|Sarah|Zara" maxLength={120} />
-              <p className="mt-1 text-[11px] text-slate-500">A client line with your name always reaches the Listener.</p>
+              <p className="mt-1 text-[11px] text-muted">A client line with your name always reaches the Listener.</p>
             </div>
           </div>
           <div>
@@ -143,22 +129,25 @@ export default function Setup({
             <div className="text-sm font-bold">Project knowledge</div>
             <div className="flex items-center gap-2">
               <span className="chip bg-brand-50 text-brand-700">{chunks.length} sections indexed</span>
-              <span className={`chip ${ws.knowledge.length > KB_LIMIT * 0.9 ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-500"}`}>{ws.knowledge.length.toLocaleString()} / {KB_LIMIT.toLocaleString()}</span>
+              <span className={`chip ${ws.knowledge.length > KB_LIMIT * 0.9 ? "bg-warn-bg text-warn-dk" : "bg-[#f1f1ee] text-muted"}`}>{ws.knowledge.length.toLocaleString()} / {KB_LIMIT.toLocaleString()}</span>
               {!ws.knowledge.trim() && <button className="btn btn-ghost py-1 text-xs" onClick={() => setWs({ ...ws, knowledge: KNOWLEDGE_TEMPLATE })}>Start from template</button>}
               <button className="btn btn-ghost py-1 text-xs" onClick={() => fileRef.current?.click()}>+ Add .md / .txt files</button>
               <input ref={fileRef} type="file" multiple accept=".md,.txt,.csv,.json" className="hidden" onChange={(e) => onFiles(e.target.files)} />
             </div>
           </div>
-          <p className="mb-2 text-xs text-slate-500">Scope, milestones, current status, known bugs, change request process, FAQs, team. Use <code>## Headings</code> so the Knowledge agent can cite sections.</p>
+          <p className="mb-2 text-xs text-muted">Scope, milestones, current status, known bugs, change request process, FAQs, team. Use <code>## Headings</code> so the Knowledge agent can cite sections.</p>
           <textarea className="input min-h-[460px] flex-1 font-mono text-xs leading-relaxed" maxLength={KB_LIMIT} value={ws.knowledge} onChange={set("knowledge")} placeholder="## Current status&#10;..." />
         </div>
       </div>
+          </div>
+        )}
+      </section>
 
-      <details className="card px-5 py-3 text-xs">
-        <summary className="cursor-pointer text-sm font-semibold text-slate-600">How it works: 12 agents and 4 tools</summary>
+      <details className="card px-6 py-3 text-xs">
+        <summary className="min-h-[44px] cursor-pointer py-3 text-sm font-semibold text-muted">How it works: 12 agents and 4 tools</summary>
         <div className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
           {[...AGENTS_LIVE, ...AGENTS_POST].map(([n, d]) => (
-            <div key={n}><b className="text-slate-800">{n}</b><span className="text-slate-500"> · {d}</span></div>
+            <div key={n}><b className="text-ink">{n}</b><span className="text-muted"> · {d}</span></div>
           ))}
         </div>
       </details>

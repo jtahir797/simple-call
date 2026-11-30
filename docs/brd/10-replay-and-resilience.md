@@ -25,5 +25,5 @@ A user, a reviewer or a stakeholder must always see the product work, even when 
 
 ## Acceptance criteria
 
-- **AC-10.1** Given live AI is not configured, when the user opens Live call, then *Start → Instant replay* is available and runs end to end.
+- **AC-10.1** Given live AI is not configured, when the user opens Calls, then *Instant replay* is available on the start screen and runs end to end.
 - **AC-10.2** Given the gateway returns "budget exceeded", then the next request does not call the model and the UI offers replay.

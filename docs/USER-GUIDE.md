@@ -20,23 +20,23 @@ The app always loads the latest version and needs an internet connection, like t
 
 ## More than one project?
 
-Use the **Project** picker at the top of the Knowledge and Live call tabs. **+ New project** adds one; there is no limit. Each project keeps its own knowledge, About you, guardrails and call mode, so one can be a client status call and another a presales call. Before a call, pick the project: every answer then comes only from that project. You cannot switch during a call.
+On **Calls**, pick the project from the cards before you start. **New project** adds one; there is no limit. On **Projects**, the **Project** picker lets you view or edit any of them. Each project keeps its own knowledge, About you, guardrails and call mode, so one can be a client status call and another a presales call. Before a call, pick the project: every answer then comes only from that project. You cannot switch during a call.
 
 ## Step 1. Give it your project (once, about 5 minutes)
 
-Open the **Knowledge** tab. An example project is already loaded so you can see what good looks like. Replace it with your own in one of three ways:
+Open the **Projects** tab. An example project is already loaded so you can see what good looks like. Replace it with your own. The page shows the 3 steps; there are two other ways too:
 
 1. **Use the knowledge form** (easiest):
-   1. Click **Use the knowledge form**, then **Download blank form**. It is one file with every question, examples, and instructions for the AI.
+   1. Click **Download blank form**. It is one file with every question, examples, and instructions for the AI.
    2. Give the file to Claude, ChatGPT or Copilot together with your status report, SOW or recent emails. Say *"Fill this form from my documents"* and answer the few questions it asks.
    3. Save the filled form it returns, then click **Upload filled form**.
-   4. Check the fields in **Check before saving** and press **Confirm and save**. Nothing changes until you confirm, and **Undo** is there afterwards.
+   4. Check the fields in **Check before saving** and press **Save project**. Nothing changes until you save, and **Undo** is there afterwards.
 
    To update a project later, use **With my current answers**: the form comes pre-filled, so the AI only changes what is new.
-2. **Paste documents here**: paste your latest status report, SOW or client emails and press **Build my knowledge**. Simple Call organises it, lists the few questions still missing, and shows the same check before saving.
-3. **Answer the checklist yourself**: click any topic to see its questions and an example answer.
+2. **Paste documents**: click the **Paste documents** link under the steps, paste your latest status report, SOW or client emails and press **Build my knowledge**. Simple Call organises it, lists the few questions still missing, and shows the same check before saving.
+3. **Answer the checklist yourself**: open **Edit fields**, then click any topic to see its questions and an example answer.
 
-The **Knowledge score** shows what is covered. Three topics are essential: about you and your authority, milestones, and current status.
+Under **Edit fields**, the **Knowledge score** shows what is covered. Three topics are essential: about you and your authority, milestones, and current status.
 
 Also set:
 - **Call mode**: client status call, presales, commercial / change request, steering, standup, or client interview.
@@ -46,43 +46,43 @@ Also set:
 
 ## Step 2. Before the call (1 minute)
 
-On **Live call**, type the agenda and who is joining, then press **Prepare me for this call**. You get the five questions the client is most likely to ask, with answers, things to avoid, and a strong opening line.
+On **Calls**, press **Prepare me first**. A card opens where you can type the agenda and who is joining, then press **Refresh brief**. You get the five questions the client is most likely to ask, with answers, things to avoid, and a strong opening line.
 
 ## Step 3. During the call
 
 1. Tell the client an AI note-taker is in use.
-2. Open **⚙** (call settings) once and choose the captions source:
+2. Click **⚙** (call settings) in the top bar once and choose the captions source:
    - **Headphones**: *call audio = client, mic = me*.
    - **Speakers**: *call audio only*.
-3. Press **▶ Start → Live captions** and share your Teams or Meet tab with **Share tab audio** ticked. (Teams desktop app on Windows: share the entire screen with system audio.)
+3. Pick your project, press **Start the call** and share your Teams or Meet tab with **Share tab audio** ticked. (Teams desktop app on Windows: share the entire screen with system audio.)
 4. Press **V** for the *beside the call* view and place it next to your call.
-5. Or press **P** (or **Pop out** in the call bar) to float the answer in a small window that stays on top of everything. See *Pop out* below.
+5. Or press **P** (or **Pop out** in the top bar) to float the answer in a small window that stays on top of everything. See *Pop out* below.
 
 What to look at:
 
 | On screen | Meaning |
 |---|---|
-| **The big answer** | Say it as it is: 1 or 2 sentences, answer first. *Details* shows key points and sources |
-| Green **Verified** | Safe to say |
-| Blue **Revised** | The checker corrected the first draft; say the new version |
-| Red **Defer** | Do not commit; it gives you a polite way to pass it to the right person |
-| Amber **Check first** | Some facts could not be confirmed; check before you say it |
+| **The big answer** | Say it as it is: 1 or 2 sentences, answer first. *Why this answer* shows key points and sources |
+| Green **Safe to say** | The answer is checked. Say it as it is |
+| Blue **Corrected, safe to say** | The checker corrected the first draft; say the new version |
+| Red **Don't promise, pass it on** | Do not commit; it gives you a polite way to pass it to the right person |
+| Amber **Check before saying** | Some facts could not be confirmed; check before you say it |
 | **US calendar** note | A date you are about to promise is a US holiday or weekend |
 | **Mood** | How they feel, their trust level, and how to respond right now |
 | **Logged** | Risks, issues, actions and commitments, captured as the call goes. Click to see the list |
-| **Agent steps** | What each agent did for the latest answer. Click a step for details |
+| **Show steps** | What each agent did for the latest answer. Click a step for details |
 
-Keyboard shortcuts: **A** answer the last question · **K** clarify what they asked · **R** recap the last 5 minutes · **F** questions to ask them · **Y** copy the answer · **S** sound cue · **V** beside the call · **P** pop out.
+Keyboard shortcuts: **A** answer the last question · **K** what did they mean · **R** recap the last 5 minutes · **F** what to ask them · **Y** copy the answer · **S** sound cue · **V** beside the call · **P** pop out.
 
 ### Pop out: the answer in a small window that stays on top
 
-Press **P** or click **Pop out** in the call bar. A small window (about 380 by 240 pixels) opens and stays on top of your Teams, Meet or Zoom window. It shows:
+Press **P** or click **Pop out** in the top bar. A small dark window (about 380 by 240 pixels) opens and stays on top of your Teams, Meet or Zoom window. It shows:
 
-- the latest answer in large text, with its **Verified**, **Revised**, **Defer** or **Check first** label and a **Copy** button
-- the client's mood and how to respond
-- the words the client is saying right now
+- the latest answer in large text, with its verdict label (**Safe to say**, **Corrected, safe to say**, **Check before saying** or **Don't promise, pass it on**), the project name and a copy button
+- the question that was asked, in small grey text
+- one line about the client's mood and how to respond
 
-It updates by itself as the call goes on. Drag it next to your call. Close it with its **X**, with **Pop out** or **P** again, or by pressing **End call → report**.
+It updates by itself as the call goes on. Drag it next to your call. Close it with its **X**, with **Pop out** or **P** again, or by pressing **End call**.
 
 > **When presenting, share only the meeting window or tab, not your entire screen.** The pop-out window floats above everything, so a full-screen share would show it to the client. Sharing one window or one tab keeps Simple Call private.
 
@@ -92,10 +92,10 @@ If captions miss something, open **Transcript** and type the line. **Ask** sends
 
 ## Step 4. After the call (2 minutes)
 
-1. Press **Stop captions**, then **End call → report**.
+1. Press **End call** to stop. If you do not need a report you are done: the transcript stays on screen. For a report, press **Write the report**.
 2. Four agents write the minutes, the client sentiment read, the risk log (with RAG status) and the recap email.
-3. Click **Edit** on any section to change it, then **Approve & publish**.
-4. **Email draft** opens the recap in your mail app. **⋯** has *Download .md*, *Print or save PDF* and *Regenerate*.
+3. Click **Edit** on any section to change it, then **Approve and send recap**.
+4. **Approve and send recap** saves the report to History and opens the recap in your mail app. **More** has *Download .md*, *Print or save PDF* and *Regenerate*.
 
 Published reports are kept under **History** in your browser.
 
@@ -111,5 +111,5 @@ Everything stays on your laptop: speech, knowledge and the AI model. Ask your IT
 
 - **No captions?** Use Chrome or Edge, allow the microphone, and press *Download speech pack* if asked.
 - **The client's voice is missing?** Share the call tab again and tick *Share tab audio*.
-- **"Live AI is paused"?** The demo's AI budget is protected; use **▶ Start → Instant replay** to see a recorded run.
-- **Where is my data?** Only in this browser. *Delete all my data* on the Knowledge tab removes it.
+- **"Live AI is paused"?** The demo's AI budget is protected; use **Instant replay** on the start screen to see a recorded run.
+- **Where is my data?** Only in this browser. *Delete all my data* on the Projects screen removes it.

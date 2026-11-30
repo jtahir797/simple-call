@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple Call: add a project</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Roboto,system-ui,sans-serif;color:#1F1F1F;background:#F7F7F5}
+a{color:#B91F2A}a:hover{color:#8E1720}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-direction: column; background: #F7F7F5">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 32px; background: #FFFFFF; border-bottom: 1px solid #ECECEA">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 32px; height: 32px; background: #B91F2A; color: #FFFFFF; display: grid; place-items: center; font-weight: 900; font-size: 13px">SC</div>
+      <span style="font-weight: 700; font-size: 17px">Simple Call</span>
+    </div>
+    <a href="#" style="margin-left: 24px; font-size: 14px; color: #5F5F5B; text-decoration: none">Projects</a>
+    <span style="font-size: 14px; color: #5F5F5B">/</span>
+    <span style="font-size: 14px; font-weight: 500">New project</span>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; box-sizing: border-box; padding: 56px 24px 40px; display: flex; flex-direction: column; gap: 28px">
+    <div>
+      <h1 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Add your project in 3 steps</h1>
+      <p style="margin: 10px 0 0; font-size: 17px; color: #5F5F5B">No typing. Your AI assistant fills the form from documents you already have.</p>
+    </div>
+
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <li style="background: #FFFFFF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+        <span style="width: 32px; height: 32px; border-radius: 50%; background: #1E8E4E; color: #FFFFFF; display: grid; place-items: center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+        </span>
+        <span style="font-weight: 700; font-size: 17px">Download the form</span>
+        <span style="font-size: 14px; color: #5F5F5B">One file with every question and instructions for the AI.</span>
+        <button style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid #E2E2DF; border-radius: 10px; background: #FFFFFF; font-size: 14px; color: #1F1F1F; cursor: pointer">Download again</button>
+      </li>
+      <li style="background: #FFFFFF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+        <span style="width: 32px; height: 32px; border-radius: 50%; background: #1E8E4E; color: #FFFFFF; display: grid; place-items: center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+        </span>
+        <span style="font-weight: 700; font-size: 17px">Give it to your AI</span>
+        <span style="font-size: 14px; color: #5F5F5B">Attach it with your status report to Claude, ChatGPT or Copilot and say "Fill this form from my documents".</span>
+      </li>
+      <li style="background: #FFFFFF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; outline: 2px solid #B91F2A">
+        <span style="width: 32px; height: 32px; border-radius: 50%; background: #B91F2A; color: #FFFFFF; display: grid; place-items: center; font-weight: 700">3</span>
+        <span style="font-weight: 700; font-size: 17px">Upload the filled form</span>
+        <span style="font-size: 14px; color: #5F5F5B">Drop it here. Every field fills in for you to check.</span>
+        <span style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #F1F1EE; font-size: 13px; color: #3D3D3A">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>
+          fleettrack-knowledge-form.md
+        </span>
+      </li>
+    </ol>
+
+    <section style="background: #FFFFFF; border-radius: 20px; padding: 28px 32px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 12px 32px rgba(0,0,0,0.05)" aria-label="Check before saving">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">Check before saving</h2>
+        <span style="margin-left: auto; padding: 5px 12px; border-radius: 999px; background: #E7F5EC; color: #146C3A; font-size: 13px; font-weight: 700">Ready for calls: 11 of 11 topics</span>
+      </div>
+      <dl style="margin: 18px 0 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); row-gap: 12px; column-gap: 16px; font-size: 15px">
+        <dt style="color: #5F5F5B">Project</dt><dd style="margin: 0">FleetTrack 2.0</dd>
+        <dt style="color: #5F5F5B">Client</dt><dd style="margin: 0">Megan Carter, VP Operations · Harborline Logistics</dd>
+        <dt style="color: #5F5F5B">Call type</dt><dd style="margin: 0">Client status call</dd>
+        <dt style="color: #5F5F5B">About you</dt><dd style="margin: 0">Sara Khan, Project Manager. Cannot quote prices or approve changes.</dd>
+        <dt style="color: #5F5F5B">Never say</dt><dd style="margin: 0">5 rules, including prices, new dates and certifications</dd>
+        <dt style="color: #5F5F5B">Knowledge</dt><dd style="margin: 0">9 sections: milestones, status, issues, change requests and more</dd>
+      </dl>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px">
+        <button style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 12px; background: #B91F2A; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">Save project</button>
+        <button style="min-height: 48px; padding: 0 20px; border: 1px solid #E2E2DF; border-radius: 12px; background: #FFFFFF; color: #1F1F1F; font-size: 15px; cursor: pointer">Cancel</button>
+        <a href="#" style="align-self: center; margin-left: 8px; font-size: 14px">Edit fields first</a>
+      </div>
+    </section>
+
+    <p style="margin: 0; font-size: 14px; color: #5F5F5B">Prefer to paste a status report instead? <a href="#">Paste documents</a>. Stored only in this browser.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

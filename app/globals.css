@@ -12,14 +12,26 @@
   --color-brand-700: #9c1a23;
   --color-brand-800: #811820;
   --color-brand-900: #6b181e;
-  --color-ink: #262626;
-  --color-charcoal: #404040;
+  --color-ink: #1f1f1f;
+  --color-charcoal: #262626;
+  --color-muted: #5f5f5b;
+  --color-line: #ecece9;
+  --color-line2: #e2e2df;
+  --color-ok: #146c3a;
+  --color-ok-bg: #e7f5ec;
+  --color-warn: #a15c07;
+  --color-warn-dk: #7a4505;
+  --color-warn-bg: #fdf1de;
+  --color-bad: #8e1720;
+  --color-bad-bg: #fbe9ea;
+  --color-info: #1d4e89;
+  --color-info-bg: #e6effa;
   --font-sans: "Roboto Variable", Roboto, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
 :root {
-  --bg: #f5f6f8;
-  --ink: #0f172a;
+  --bg: #f7f7f5;
+  --ink: #1f1f1f;
 }
 
 html,
@@ -29,32 +41,37 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Light UI: white cards on a warm grey page, one soft shadow, no coloured side borders. */
 .card {
-  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  @apply rounded-2xl bg-white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.05);
 }
 .card-h {
-  @apply flex items-center justify-between border-b border-slate-100 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+  @apply flex items-center justify-between border-b border-line px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted;
 }
 .btn {
-  @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40;
 }
 .btn-primary {
-  @apply bg-brand-600 text-white hover:bg-brand-700;
+  @apply bg-brand-600 font-bold text-white hover:bg-brand-700;
+}
+.btn-dark {
+  @apply bg-charcoal text-white hover:bg-black;
 }
 .btn-ghost {
-  @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+  @apply border border-line2 bg-white text-ink hover:bg-[#f7f7f5];
 }
 .btn-danger {
   @apply bg-rose-600 text-white hover:bg-rose-700;
 }
 .input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+  @apply min-h-[44px] w-full rounded-[10px] border border-line2 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
 }
 .label {
-  @apply mb-1 block text-xs font-semibold text-slate-600;
+  @apply mb-1 block text-xs font-semibold text-muted;
 }
 .chip {
-  @apply inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold;
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-semibold;
 }
 
 @keyframes pop {
@@ -85,10 +102,10 @@ body {
 
 /* rendered markdown */
 .md {
-  @apply text-sm leading-relaxed text-slate-800;
+  @apply text-[15px] leading-relaxed text-[#3d3d3a];
 }
 .md h2 {
-  @apply mb-2 mt-1 text-lg font-bold text-slate-900;
+  @apply mb-2 mt-1 text-lg font-bold text-ink;
 }
 .md h3 {
   @apply mb-1.5 mt-4 text-sm font-bold uppercase tracking-wide text-brand-700;

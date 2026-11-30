@@ -22,7 +22,7 @@ A steering committee and a standup need different answers. The mode tunes what t
 
 | ID | Requirement |
 |---|---|
-| FR-08.1 | Mode is set on the Knowledge tab or in the call settings and saved with the workspace. |
+| FR-08.1 | Mode is set on the Projects screen or in the call settings and saved with the workspace. |
 | FR-08.2 | Each mode adds its purpose, answer style and "never" rules to every agent's context. |
 
 ## Acceptance criteria
