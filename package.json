@@ -15,9 +15,9 @@
     "icons": "tsx scripts/make-icons.ts"
   },
   "dependencies": {
-    "@fontsource-variable/roboto": "^5.3.0",
-    "next": "^16.4.6",
-    "openai": "^7.63.0",
+    "@fontsource-variable/roboto": "^5.3.1",
+    "next": "^16.5.3",
+    "openai": "^7.80.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1"
@@ -27,9 +27,9 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "playwright": "^1.65.1",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.1.13",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
